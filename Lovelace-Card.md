@@ -30,16 +30,16 @@ be used with Sensors Mode.
 
 The Lovelace card is installed separately from the integration.
 
-### HACS (Recommended)
+[![Open your Home Assistant instance and show the repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=OtisPresley&repository=snmp-switch-manager-card)
 
-Install the card using HACS:
+🚫 **No manual resource configuration is required.**
 
-<!-- IMAGE: HACS Lovelace card install screen -->
+This card includes its editor automatically, so you do **not** need to add any additional JavaScript resources under  
+**Settings → Dashboards → Resources**.
 
-Once installed, refresh your browser to ensure the card is available
-in the Lovelace editor.
+After installation, restart Home Assistant. The card will then be available as:
 
----
+**Custom: SNMP Switch Manager Card**
 
 ## ➕ Adding the Card
 
