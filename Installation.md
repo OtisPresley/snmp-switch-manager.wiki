@@ -25,12 +25,12 @@ SNMP Switch Manager uses **SNMP v2c**.
 
 On your switch, you will typically need to:
 - Enable SNMP
-- Set a **read-only** community string
+- Set a **read-write** community string, if possible
 - Allow access from your Home Assistant host
 
 Exact steps vary by vendor.
 
-<!-- IMAGE: Switch SNMP configuration screen showing SNMP enabled and community string -->
+<img width="385" height="410" alt="image" src="https://github.com/user-attachments/assets/d676fd78-a7ee-49da-b16d-46be8e546270" />
 
 > ⚠️ **Security Tip**  
 > Use a read-only community string and restrict access to your
@@ -56,7 +56,7 @@ You will be prompted for:
 - 🔑 SNMP community string
 - ⏱️ Polling interval (optional)
 
-<!-- IMAGE: Add integration dialog with SNMP Switch Manager selected -->
+<img width="500" height="216" alt="image" src="https://github.com/user-attachments/assets/512ea915-afff-419f-b80e-f1556385b202" />
 
 ---
 
