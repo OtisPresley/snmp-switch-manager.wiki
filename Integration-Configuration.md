@@ -2,6 +2,11 @@ This page explains how **SNMP Switch Manager** is configured inside
 Home Assistant and how your choices affect entity creation,
 diagnostics, and the Lovelace card.
 
+> 🚀 **New to SNMP Switch Manager?**  
+> If you haven’t already, start with 📦 **[Installation](Installation)** and  
+> ⚙️ **[Integration Configuration](Integration-Configuration)** to ensure
+> everything is set up correctly.
+
 ---
 
 ## 🧭 Overview
