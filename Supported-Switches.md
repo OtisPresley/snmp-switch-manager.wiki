@@ -53,6 +53,46 @@ based on testing and user reports:
 - Managed and smart-managed switches
 - VLAN and trunk data may vary by model
 
+### Juniper
+- **EX2200 series**
+- Enterprise-grade switches with strong SNMP support
+- Interface status, speed, and VLAN data are generally reliable
+- Environment and hardware diagnostics depend on JunOS version and configuration
+
+### MikroTik
+- **RouterOS devices**
+- SNMP support varies by RouterOS version and device role
+- Interface status and speed are typically available
+- Diagnostics and hardware metrics may be limited or vendor-specific
+
+> 💡 MikroTik devices are highly flexible; available SNMP data depends heavily on configuration.
+
+### OPNsense
+- **OPNsense Firewall**
+- SNMP support primarily targets interface and system metrics
+- Works well for monitoring interface status and bandwidth
+- Not a traditional switch; switch-specific diagnostics may not apply
+
+### DD-WRT
+- **DD-WRT firmware**
+- Basic SNMP support when enabled
+- Interface-level data is usually available
+- Advanced diagnostics and hardware metrics are limited
+
+> ⚠️ Feature availability varies widely by hardware platform and build.
+
+### JT-COM
+- **JT-COM managed switches**
+- Standard SNMP interface data is generally available
+- VLAN and port status reporting may vary by model
+- Diagnostics support depends on firmware implementation
+
+### GoodTop
+- **GoodTop managed switches**
+- SNMP support is typically limited to basic interface metrics
+- Port status and speed may be available
+- Advanced diagnostics are often not exposed
+
 > 💡 Inclusion here means **tested or reported working**, not
 > that every feature is available on every model.
 
