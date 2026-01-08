@@ -433,14 +433,6 @@ The card exposes a large number of options:
 
   ### Example 1:
 
-  <table>
-    <tr>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/otispresley/snmp-switch-manager/main/assets/screenshot1.png" width="250">
-      </td>
-    </tr>
-  </table>
-
    ```yaml
     type: custom:snmp-switch-manager-card
     title: ""
