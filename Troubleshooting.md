@@ -3,6 +3,11 @@ This page covers common questions and issues when using
 
 Most issues are configuration-related and easy to resolve.
 
+> 🚀 **New to SNMP Switch Manager?**  
+> If you haven’t already, start with 📦 **[Installation](Installation)** and  
+> ⚙️ **[Integration Configuration](Integration-Configuration)** to ensure
+> everything is set up correctly.
+
 ---
 
 ## ❓ Sensors or Attributes Show `Unknown`
