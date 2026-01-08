@@ -1,5 +1,3 @@
-# Diagnostics & Sensors
-
 This section describes switch-level diagnostics exposed by
 SNMP Switch Manager and how they are displayed in Home Assistant
 and the Lovelace card.
