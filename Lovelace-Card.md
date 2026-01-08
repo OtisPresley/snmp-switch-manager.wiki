@@ -6,6 +6,11 @@ representation** of your network switch inside Home Assistant.
 It is designed to surface **port status, speed, and diagnostics**
 at a glance, without requiring dozens of entities.
 
+> 🚀 **New to SNMP Switch Manager?**  
+> If you haven’t already, start with 📦 **[Installation](Installation)** and  
+> ⚙️ **[Integration Configuration](Integration-Configuration)** to ensure
+> everything is set up correctly.
+
 ---
 
 ## 🧭 Overview
