@@ -117,12 +117,20 @@ Advanced topics and troubleshooting are available if needed.
 
 ## 🔗 Quick Navigation
 
+### 🚀 Getting Started
 - 📦 [Installation](Installation)
-- 🖧 [Supported Switches](Supported-Switches)
 - ⚙️ [Integration Configuration](Integration-Configuration)
-- 🧪 [Diagnostics](Diagnostics)
-- 🎛️ [Lovelace Card](Lovelace-Card)
-- 🛠️ [Troubleshooting](Troubleshooting)
+
+### 🧪 Diagnostics & Compatibility
+- 🌡️ [Diagnostics & Sensors](Diagnostics)
+- 🖧 [Supported Switches](Supported-Switches)
+
+### 🎛️ Visualization
+- 🖧 [Lovelace Card](Lovelace-Card)
+
+### 🛠️ Help & Reference
+- ❓ [Troubleshooting](Troubleshooting)
+- 📖 [FAQ](FAQ)
 
 ---
 
