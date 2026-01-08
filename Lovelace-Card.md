@@ -22,7 +22,7 @@ It supports:
 The card works best when paired with **Attributes Mode**, but can also
 be used with Sensors Mode.
 
-<!-- IMAGE: Full Lovelace card showing ports and diagnostics -->
+<img width="1154" height="361" alt="image" src="https://github.com/user-attachments/assets/99446822-bd6e-4415-9b5d-fe889c1cb3a0" />
 
 ---
 
@@ -50,7 +50,7 @@ To add the card to a dashboard:
 3. Add a **Manual** card
 4. Select **SNMP Switch Manager**
 
-<!-- IMAGE: Lovelace card picker showing SNMP Switch Manager -->
+<img width="505" height="263" alt="image" src="https://github.com/user-attachments/assets/e101b512-22a3-43a1-99d8-bf021ad1cf08" />
 
 No YAML is required for basic usage.
 
@@ -84,7 +84,7 @@ Ports are colored based on operational state:
 - Gray: Disconnected / not present
 - Orange: Administratively down
 
-<!-- IMAGE: Ports colored by status -->
+<img width="318" height="96" alt="image" src="https://github.com/user-attachments/assets/1ec6b958-7023-448d-963f-27e9dbe3c5bd" />
 
 ---
 
@@ -98,7 +98,7 @@ Ports are colored based on negotiated link speed:
 - Green: 1 Gbps
 - Blue: 10 Gbps+
 
-<!-- IMAGE: Ports colored by speed -->
+<img width="318" height="96" alt="image" src="https://github.com/user-attachments/assets/c06c78bb-5b1f-4c28-9319-478527b70963" />
 
 You can switch modes at any time without reloading the card.
 
@@ -113,7 +113,7 @@ Uplink ports can be:
 
 This helps distinguish backbone links from access ports.
 
-<!-- IMAGE: Uplink ports separated from regular ports -->
+<img width="318" height="96" alt="image" src="https://github.com/user-attachments/assets/5a5faa16-f1d5-4f97-b724-39b591c13633" />
 
 ---
 
@@ -127,7 +127,7 @@ You can:
 - Manually position ports
 - Reset layouts at any time
 
-<!-- IMAGE: Layout editor UI -->
+<img width="1115" height="459" alt="image" src="https://github.com/user-attachments/assets/6828c409-a901-4c8f-824a-bdeefc5049b7" />
 
 Custom layouts are stored per card instance.
 
@@ -144,6 +144,7 @@ It is designed to be:
 - Free of clutter
 
 <!-- IMAGE: Diagnostics panel visible on card -->
+<img width="558" height="316" alt="image" src="https://github.com/user-attachments/assets/988149b9-af92-4fd4-8f64-2a478cb39605" />
 
 ---
 
@@ -174,7 +175,7 @@ When using Attributes Mode:
 
 This allows precise control over what appears on the card.
 
-<!-- IMAGE: Attribute selector for diagnostics -->
+<img width="451" height="341" alt="image" src="https://github.com/user-attachments/assets/aa07b9d8-393d-4c5e-b108-a4cd1a4a1498" />
 
 ---
 
