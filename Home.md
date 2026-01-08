@@ -120,7 +120,7 @@ Advanced topics and troubleshooting are available if needed.
 - 📦 [Installation](Installation)
 - 🖧 [Supported Switches](Supported-Switches)
 - ⚙️ [Integration Configuration](Integration-Configuration)
-- 🧪 [Diagnostics and Sensors](Diagnostics-and-Sensors)
+- 🧪 [Diagnostics & Sensors](Diagnostics-and-Sensors)
 - 🎛️ [Lovelace Card](Lovelace-Card)
 - 🛠️ [Troubleshooting](Troubleshooting)
 
