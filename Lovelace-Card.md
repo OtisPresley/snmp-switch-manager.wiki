@@ -82,12 +82,7 @@ The card supports **two coloring modes**.
 
 ### Status-Based Coloring
 
-Ports are colored based on operational state:
-
-- Green: Link up
-- Red: Link down
-- Gray: Disconnected / not present
-- Orange: Administratively down
+Ports are colored based on operational state and are customizable in the card configuration.
 
 <img width="318" height="96" alt="image" src="https://github.com/user-attachments/assets/1ec6b958-7023-448d-963f-27e9dbe3c5bd" />
 
@@ -101,13 +96,7 @@ Ports are colored based on operational state:
 
 ### Speed-Based Coloring
 
-Ports are colored based on negotiated link speed:
-
-- Gray: Unknown / disconnected
-- Red: 10 Mbps
-- Orange: 100 Mbps
-- Green: 1 Gbps
-- Blue: 10 Gbps+
+Ports are colored based on negotiated link speed but are customizable in the card configuration.
 
 <img width="318" height="96" alt="image" src="https://github.com/user-attachments/assets/c06c78bb-5b1f-4c28-9319-478527b70963" />
 
@@ -126,7 +115,8 @@ You can switch modes at any time without reloading the card.
 - <img src="https://singlecolorimage.com/get/a855f7/18x18" width="18" height="18" style="vertical-align:middle" /> **Purple** — 40 Gbps
 - <img src="https://singlecolorimage.com/get/d946ef/18x18" width="18" height="18" style="vertical-align:middle" /> **Fuchsia** — 50 Gbps
 - <img src="https://singlecolorimage.com/get/ec4899/18x18" width="18" height="18" style="vertical-align:middle" /> **Pink** — 100 Gbps
-- <img src="https://singlecolorimage.com/get/ef4444/18x18" width="18" height="18" style="vertical-align:middle" /> **Red** — Disconnected or unsupported speed
+- <img src="https://singlecolorimage.com/get/ef4444/18x18" width="18" height="18" style="vertical-align:middle" /> **Red** — Disconnected
+
 ---
 
 ## 🔌 Uplink Ports
