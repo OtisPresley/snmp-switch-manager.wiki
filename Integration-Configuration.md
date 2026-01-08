@@ -15,7 +15,7 @@ Configuration determines:
 - How PoE and environment data behave
 - What the Lovelace card can display
 
-<!-- IMAGE: Device options screen for SNMP Switch Manager -->
+<img width="399" height="384" alt="image" src="https://github.com/user-attachments/assets/8bacf1ab-cf63-4799-b1fb-d2cf4571e5e4" />
 
 ---
 
@@ -52,7 +52,7 @@ Typical entities:
 
 Each metric appears as an **attribute** on these entities.
 
-<!-- IMAGE: Environment entity with attributes expanded -->
+<img width="558" height="816" alt="image" src="https://github.com/user-attachments/assets/f8e6abe4-89f9-4be5-b4dd-51012fcdec61" />
 
 ---
 
@@ -71,7 +71,7 @@ Typical sensors:
 - Memory used / available
 - PoE budget sensors
 
-<!-- IMAGE: Individual sensors created in Sensors mode -->
+<img width="318" height="397" alt="image" src="https://github.com/user-attachments/assets/7bf43813-0585-4a82-b0e5-5af880e4753d" />
 
 ---
 
@@ -103,7 +103,7 @@ Device Options are grouped by function.
 | Interface Naming | Controls how ports are labeled |
 | Include / Exclude Rules | Filter which interfaces are monitored |
 
-<!-- IMAGE: General device options -->
+<img width="525" height="413" alt="image" src="https://github.com/user-attachments/assets/15f9d4f1-c760-43b7-a01d-61ef2ed80706" />
 
 ---
 
