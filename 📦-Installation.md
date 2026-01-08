@@ -1,5 +1,3 @@
-# 📦 Installation
-
 This page walks you through installing **SNMP Switch Manager** in
 Home Assistant and preparing your switch for use.
 
