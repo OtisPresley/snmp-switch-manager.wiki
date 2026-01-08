@@ -13,7 +13,7 @@ This Wiki is the **complete user guide** for:
 
 ---
 
-<!-- IMAGE: Hero screenshot showing the SNMP Switch Manager card with ports and diagnostics visible -->
+<img width="1150" height="448" alt="image" src="https://github.com/user-attachments/assets/56ac7b6a-53d6-4f4b-a9bb-edc4ad4ab241" />
 
 ---
 
@@ -61,7 +61,7 @@ SNMP Switch Manager consists of **two complementary components**:
 - Shows selected diagnostics directly on the card
 - Provides advanced layout and grouping controls
 
-<!-- IMAGE: Simple diagram showing Integration → Home Assistant → Lovelace Card -->
+<img width="512" height="768" alt="image" src="https://github.com/user-attachments/assets/1fb42e1c-9eac-4f7e-8e2e-5d893b30c8f8" />
 
 ---
 
