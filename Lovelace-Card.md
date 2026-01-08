@@ -226,6 +226,56 @@ This allows precise control over what appears on the card.
 
 ---
 
+## 📈 Bandwidth Monitoring & History Graphs
+
+When **Bandwidth Sensors** are enabled in Sensors mode in the **SNMP Switch Manager integration**, the Switch Manager card automatically enhances the port popup with real-time throughput data and historical graphs.
+
+<img width="931" height="521" alt="image" src="https://github.com/user-attachments/assets/fc4d182d-9424-46e5-96f2-d08873c45c6d" />
+
+### What’s included
+- **RX and TX throughput values** displayed directly in the port popup
+- 📊 **History graph button** per interface
+- RX and TX plotted together in a single statistics graph
+- Uses Home Assistant’s native **Statistics Graph** card
+
+### Popup behavior
+- The bandwidth graph opens in a **modal popup**
+- Includes a **manual refresh button**
+- The bandwidth graph popup includes an optional **auto-refresh interval selector**
+- Refresh behavior applies immediately without closing the popup
+- Prevents constant redraws and unnecessary re-renders
+- Popup remains visible until explicitly closed by the user
+
+### Conditional display
+The bandwidth section is shown **only when all conditions are met**:
+- Bandwidth Sensors are enabled for the device
+- The interface has valid RX and TX sensor entities
+- Sensor values are numeric and available
+
+Interfaces without bandwidth sensors remain unchanged and do not show empty fields or inactive controls.
+
+> ℹ️ No additional card configuration is required.  
+> The card automatically detects and uses the bandwidth sensors created by the integration.
+
+---
+
+## ❓ Contextual Help
+
+Most editor options include a **help icon** providing detailed explanations and usage guidance.
+These hints adapt based on the current view and enabled features, helping keep the interface clean while still offering advanced control when needed.
+
+---
+
+## 🧠 Performance Notes
+
+- The history graph does **not auto-refresh** continuously
+- A manual refresh button is provided to:
+  - Improve dashboard performance
+  - Avoid flickering or unpredictable redraw behavior
+- This mirrors the behavior of a standalone Statistics Graph card while keeping the UI lightweight
+
+---
+
 ## ⚙️ Card Options
 
 The card exposes a large number of options:
