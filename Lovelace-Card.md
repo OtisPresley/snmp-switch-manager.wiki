@@ -436,74 +436,233 @@ The card exposes a large number of options:
   <img width="1149" height="363" alt="image" src="https://github.com/user-attachments/assets/0c292f37-d4c9-45e9-8bfb-dffd88c07b4a" />
 
    ```yaml
-    type: custom:snmp-switch-manager-card
-    title: ""
-    view: panel
-    color_mode: state
-    ports_per_row: 24
-    panel_width: 940
-    horizontal_gap: 10
-    show_labels: false
-    label_size: 6
-    info_position: below
-    hide_diagnostics: false
-    hide_virtual_interfaces: false
-    calibration_mode: false
-    device: switch_study
-    background_image: /local/images/N1108P-ON_front_black.png
-    port_positions:
-      Gi1/0/1:
-        x: 386.4295959472656
-        "y": 24.34100341796875
-      Gi1/0/2:
-        x: 386.4295959472656
-        "y": 55.947601318359375
-      Gi1/0/3:
-        x: 422.4835205078125
-        "y": 24.34100341796875
-      Gi1/0/4:
-        x: 422.4835205078125
-        "y": 55.947601318359375
-      Gi1/0/5:
-        x: 458.5374450683594
-        "y": 24.34100341796875
-      Gi1/0/6:
-        x: 458.5374450683594
-        "y": 55.947601318359375
-      Gi1/0/7:
-        x: 494.59136962890625
-        "y": 24.34100341796875
-      Gi1/0/8:
-        x: 494.59136962890625
-        "y": 55.947601318359375
-      Gi1/0/10:
-        x: 543.7317199707031
-        "y": 55.947601318359375
-      Gi1/0/9:
-        x: 543.7317199707031
-        "y": 24.34100341796875
-      Gi1/0/11:
-        x: 591.5968017578125
-        "y": 20.962440490722656
-      Gi1/0/12:
-        x: 591.5968017578125
-        "y": 59.34493637084961
-    state_colors:
-      up_up: "#118d3c"
-      up_down: "#9c3030"
-      down_down: "#9d6606"
-    port_scale: 1.2
-    label_bg_color: "#050505"
-    label_numbers_only: false
-    virtual_overrides: []
-    show_uplinks_separately: false
-    uplink_ports:
-      - Gi1/0/9
-      - Gi1/0/10
-      - Gi1/0/11
-      - Gi1/0/12
-    speed_click_opens_graph: false
-    hide_ports: []
+type: custom:snmp-switch-manager-card
+  title: ""
+  view: panel
+  ports_per_row: 24
+  panel_width: 1440
+  show_labels: false
+  color_mode: state
+  label_size: 21
+  info_position: below
+  device_name: SWITCH-BONUSCLOSET
+  diagnostics:
+    - sensor.switch_bonuscloset_hostname
+    - sensor.switch_bonuscloset_manufacturer
+    - sensor.switch_bonuscloset_model
+    - sensor.switch_bonuscloset_firmware_revision
+    - sensor.switch_bonuscloset_uptime
+  hide_diagnostics: false
+  hide_virtual_interfaces: false
+  device: switch_bonuscloset
+  diagnostics_order:
+    - hostname
+    - manufacturer
+    - model
+    - firmware_revision
+    - uptime
+    - sensor.switch_bonuscloset_cpu_60s
+    - sensor.switch_bonuscloset_memory_used
+    - sensor.switch_bonuscloset_system_temperature
+    - sensor.switch_bonuscloset_poe_power_used
+  background_image: /local/images/N3048P_front_black.png
+  port_positions:
+    Gi1/0/1:
+      x: 13.455978393554688
+      "y": 31.68438720703125
+    Gi1/0/2:
+      x: 13.455978393554688
+      "y": 81.15803527832031
+    Gi1/0/3:
+      x: 61.61798437367315
+      "y": 31.68438720703125
+    Gi1/0/4:
+      x: 61.61798437367315
+      "y": 81.15803527832031
+    Gi1/0/5:
+      x: 109.77999035379162
+      "y": 31.68438720703125
+    Gi1/0/6:
+      x: 109.77999035379162
+      "y": 81.15803527832031
+    Gi1/0/7:
+      x: 157.94199633391008
+      "y": 31.68438720703125
+    Gi1/0/8:
+      x: 157.94199633391008
+      "y": 81.15803527832031
+    Gi1/0/9:
+      x: 206.10400231402855
+      "y": 31.68438720703125
+    Gi1/0/10:
+      x: 206.10400231402855
+      "y": 81.15803527832031
+    Gi1/0/11:
+      x: 254.266008294147
+      "y": 31.68438720703125
+    Gi1/0/12:
+      x: 254.266008294147
+      "y": 81.15803527832031
+    Gi1/0/13:
+      x: 309.58077306332797
+      "y": 31.68438720703125
+    Gi1/0/14:
+      x: 309.58077306332797
+      "y": 81.15803527832031
+    Gi1/0/15:
+      x: 357.38839671922767
+      "y": 31.68438720703125
+    Gi1/0/16:
+      x: 357.38839671922767
+      "y": 81.15803527832031
+    Gi1/0/17:
+      x: 405.1960203751274
+      "y": 31.68438720703125
+    Gi1/0/18:
+      x: 405.1960203751274
+      "y": 81.15803527832031
+    Gi1/0/19:
+      x: 453.0036440310271
+      "y": 31.68438720703125
+    Gi1/0/20:
+      x: 453.0036440310271
+      "y": 81.15803527832031
+    Gi1/0/21:
+      x: 500.8112676869268
+      "y": 31.68438720703125
+    Gi1/0/22:
+      x: 500.8112676869268
+      "y": 81.15803527832031
+    Gi1/0/23:
+      x: 548.6188913428265
+      "y": 31.68438720703125
+    Gi1/0/24:
+      x: 548.6188913428265
+      "y": 81.15803527832031
+    Gi1/0/25:
+      x: 612.21453990107
+      "y": 31.68438720703125
+    Gi1/0/26:
+      x: 612.21453990107
+      "y": 81.15803527832031
+    Gi1/0/27:
+      x: 660.2668779124384
+      "y": 31.68438720703125
+    Gi1/0/28:
+      x: 660.2668779124384
+      "y": 81.15803527832031
+    Gi1/0/29:
+      x: 708.319215923807
+      "y": 31.68438720703125
+    Gi1/0/30:
+      x: 708.319215923807
+      "y": 81.15803527832031
+    Gi1/0/31:
+      x: 756.3715539351754
+      "y": 31.68438720703125
+    Gi1/0/32:
+      x: 756.3715539351754
+      "y": 81.15803527832031
+    Gi1/0/33:
+      x: 804.4238919465438
+      "y": 31.68438720703125
+    Gi1/0/34:
+      x: 804.4238919465438
+      "y": 81.15803527832031
+    Gi1/0/35:
+      x: 852.4762299579123
+      "y": 31.68438720703125
+    Gi1/0/36:
+      x: 852.4762299579123
+      "y": 81.15803527832031
+    Gi1/0/37:
+      x: 907.476236426312
+      "y": 31.68438720703125
+    Gi1/0/38:
+      x: 907.476236426312
+      "y": 81.15803527832031
+    Gi1/0/39:
+      x: 955.7011940665867
+      "y": 31.68438720703125
+    Gi1/0/40:
+      x: 955.7011940665867
+      "y": 81.15803527832031
+    Gi1/0/41:
+      x: 1003.9261517068614
+      "y": 31.68438720703125
+    Gi1/0/42:
+      x: 1003.9261517068614
+      "y": 81.15803527832031
+    Gi1/0/43:
+      x: 1052.151109347136
+      "y": 31.68438720703125
+    Gi1/0/44:
+      x: 1052.151109347136
+      "y": 81.15803527832031
+    Gi1/0/45:
+      x: 1100.376066987411
+      "y": 31.68438720703125
+    Gi1/0/46:
+      x: 1100.376066987411
+      "y": 81.15803527832031
+    Gi1/0/47:
+      x: 1148.6010246276855
+      "y": 31.68438720703125
+    Gi1/0/48:
+      x: 1148.6010246276855
+      "y": 81.15803527832031
+    Te1/0/1:
+      x: 1212.552734375
+      "y": 84.54175567626953
+    Te1/0/2:
+      x: 1262.1736145019531
+      "y": 84.54175567626953
+    Te1/1/1:
+      x: 1319.8578491210938
+      "y": 84.54175567626953
+    Te1/1/2:
+      x: 1369.5854187011719
+      "y": 84.54175567626953
+  calibration_mode: false
+  state_colors:
+    up_up: "#118d3c"
+    up_down: "#9c3030"
+    down_down: "#9d6606"
+  speed_colors:
+    10 Mbps: "#f59e0b"
+    100 Mbps: "#b6b828"
+    Unknown: "#585555"
+    Disconnected: "#585555"
+  show_uplinks_separately: true
+  uplink_ports:
+    - Te1/0/1
+    - Te1/1/1
+    - Te1/0/2
+    - Te1/1/2
+  label_numbers_only: false
+  port_scale: 1.8
+  virtual_overrides: []
+  diagnostics_enabled:
+    hostname: true
+    manufacturer: false
+    firmware_revision: true
+    uptime: true
+    sensor.switch_bonuscloset_system_temperature: true
+    sensor.switch_bonuscloset_poe_power_used: true
+    sensor.switch_bonuscloset_poe_power_available: false
+    sensor.switch_bonuscloset_system_temperature_status: false
+    sensor.switch_bonuscloset_cpu_60s: true
+    sensor.switch_bonuscloset_memory_used: true
+  speed_click_opens_graph: false
+  hide_ports: []
+  label_bg_color: null
+  label_color: null
+  label_position: inside
+  label_outline: false
+  hide_control_buttons: false
+  label_numbers_source: ifindex
+  horizontal_port_gap: 10
+  vertical_port_gap: 10
    ```
   ### Example 2: Using vertical stack card showing the switch ports duplicated with the first row showing port state colors and the second row showing port speed colors.** Thanks to [@larieu](https://github.com/larieu) for contributing this.
 
