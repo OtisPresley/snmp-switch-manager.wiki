@@ -204,7 +204,8 @@ The card exposes a large number of options:
   - `ports_per_row` — Number of ports per row.
   - `panel_width` — Panel width in pixels.
   - `port_size` — Port icon size.
-  - `gap` — Spacing between ports.
+  - `horizontal_gap` — Spacing between ports horizontally.
+  - `vertical_gap` — Spacing between ports vertically.
   - `ports_scale` — Uniform scaling factor for ports.
   - `port_scale` — **Alias** for `ports_scale` (compatibility).
   - `background_image` — Background image URL (panel view).
@@ -330,10 +331,172 @@ The card exposes a large number of options:
   The port power toggle updates live in the dialog as soon as the port state changes.
 
 
-Most users can rely on defaults.
+  Most users can rely on defaults.
 
-Advanced users can customize nearly every aspect.
+  Advanced users can customize nearly every aspect.
 
+  ### Example 1:
+   ```yaml
+    type: custom:snmp-switch-manager-card
+    title: ""
+    view: panel
+    color_mode: state
+    ports_per_row: 24
+    panel_width: 940
+    horizontal_gap: 10
+    show_labels: false
+    label_size: 6
+    info_position: below
+    hide_diagnostics: false
+    hide_virtual_interfaces: false
+    calibration_mode: false
+    device: switch_study
+    background_image: /local/images/N1108P-ON_front_black.png
+    port_positions:
+      Gi1/0/1:
+        x: 386.4295959472656
+        "y": 24.34100341796875
+      Gi1/0/2:
+        x: 386.4295959472656
+        "y": 55.947601318359375
+      Gi1/0/3:
+        x: 422.4835205078125
+        "y": 24.34100341796875
+      Gi1/0/4:
+        x: 422.4835205078125
+        "y": 55.947601318359375
+      Gi1/0/5:
+        x: 458.5374450683594
+        "y": 24.34100341796875
+      Gi1/0/6:
+        x: 458.5374450683594
+        "y": 55.947601318359375
+      Gi1/0/7:
+        x: 494.59136962890625
+        "y": 24.34100341796875
+      Gi1/0/8:
+        x: 494.59136962890625
+        "y": 55.947601318359375
+      Gi1/0/10:
+        x: 543.7317199707031
+        "y": 55.947601318359375
+      Gi1/0/9:
+        x: 543.7317199707031
+        "y": 24.34100341796875
+      Gi1/0/11:
+        x: 591.5968017578125
+        "y": 20.962440490722656
+      Gi1/0/12:
+        x: 591.5968017578125
+        "y": 59.34493637084961
+    state_colors:
+      up_up: "#118d3c"
+      up_down: "#9c3030"
+      down_down: "#9d6606"
+    port_scale: 1.2
+    label_bg_color: "#050505"
+    label_numbers_only: false
+    virtual_overrides: []
+    show_uplinks_separately: false
+    uplink_ports:
+      - Gi1/0/9
+      - Gi1/0/10
+      - Gi1/0/11
+      - Gi1/0/12
+    speed_click_opens_graph: false
+    hide_ports: []
+   ```
+  ### Example 2: Using vertical stack card showing the switch ports duplicated with the first row showing port state colors and the second row showing port speed colors.** Thanks to [@larieu](https://github.com/larieu) for contributing this.
+
+   <table>
+    <tr>
+      <td align="center">
+        <img src="https://raw.githubusercontent.com/otispresley/snmp-switch-manager/main/assets/screenshot16.png" width="250">
+      </td>
+    </tr>
+  </table>
+
+  **24 port switch:**
+  ```yaml
+    type: vertical-stack
+    cards:
+      - type: custom:snmp-switch-manager-card
+        title: ""
+        view: panel
+        color_mode: state
+        ports_per_row: 24
+        panel_width: 1480
+        port_size: 36
+        gap: 10
+        show_labels: false
+        label_size: 8
+        info_position: below
+        hide_diagnostics: true
+        hide_virtual_interfaces: true
+        calibration_mode: false
+        device: gs1900_24ep
+        ports_scale: 1.5
+      - type: custom:snmp-switch-manager-card
+        title: ""
+        view: panel
+        color_mode: speed
+        ports_per_row: 24
+        panel_width: 1480
+        port_size: 36
+        horizontal_gap: 10
+        show_labels: true
+        label_size: 24
+        info_position: below
+        hide_diagnostics: false
+        hide_virtual_interfaces: true
+        calibration_mode: false
+        device: gs1900_24ep
+        ports_scale: 1.5
+    title: SNMP Switch 24
+    grid_options:
+      columns: 24
+      rows: auto
+  ```
+
+  **8 port switch:**
+  ```yaml
+    type: vertical-stack
+    cards:
+      - type: custom:snmp-switch-manager-card
+        title: ""
+        view: panel 
+        color_mode: state
+        ports_per_row: 8
+        panel_width: 740
+        port_size: 36
+        horizontal_gap: 10
+        show_labels: false
+        label_size: 8
+        info_position: below
+        hide_diagnostics: true
+        hide_virtual_interfaces: true
+        calibration_mode: false
+        device: gs1900_8hp_01
+        ports_scale: 1.5
+      - type: custom:snmp-switch-manager-card
+        title: ""
+        view: panel
+        color_mode: speed
+        ports_per_row: 8
+        panel_width: 740
+        port_size: 36
+        horizontal_gap: 10
+        show_labels: true
+        label_size: 24
+        info_position: below
+        hide_diagnostics: false
+        hide_virtual_interfaces: true
+        calibration_mode: false
+        device: gs1900_8hp_01
+        ports_scale: 1.5
+  title: SNMP Switch 08 - 01
+  ```
+  
 ---
 
 ## ⭐ Recommended Setup
