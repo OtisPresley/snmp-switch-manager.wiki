@@ -1,18 +1,224 @@
-# SNMP Switch Manager Card
+🎛️ **SNMP Switch Manager Lovelace Card**
 
-The SNMP Switch Manager card provides a visual representation
-of switch ports and diagnostics.
+The SNMP Switch Manager Lovelace card provides a **visual, switch-like
+representation** of your network switch inside Home Assistant.
+
+It is designed to surface **port status, speed, and diagnostics**
+at a glance, without requiring dozens of entities.
 
 ---
 
-## Features
+## 🧭 Overview
 
-- Physical port layout
+The card renders your switch as a **physical port layout**, similar to
+what you would see in a switch management interface.
+
+It supports:
+- Port status and speed visualization
 - Uplink grouping
-- Speed-based or status-based coloring
-- Custom port positioning
-- Integrated diagnostics panel
+- Optional diagnostics panel
+- Advanced layout customization
+
+The card works best when paired with **Attributes Mode**, but can also
+be used with Sensors Mode.
+
+<!-- IMAGE: Full Lovelace card showing ports and diagnostics -->
 
 ---
 
-<!-- IMAGE: Card showing ports with speed coloring -->
+## 📦 Installation
+
+The Lovelace card is installed separately from the integration.
+
+### HACS (Recommended)
+
+Install the card using HACS:
+
+<!-- IMAGE: HACS Lovelace card install screen -->
+
+Once installed, refresh your browser to ensure the card is available
+in the Lovelace editor.
+
+---
+
+## ➕ Adding the Card
+
+To add the card to a dashboard:
+
+1. Open a Lovelace dashboard
+2. Click **Edit dashboard**
+3. Add a **Manual** card
+4. Select **SNMP Switch Manager**
+
+<!-- IMAGE: Lovelace card picker showing SNMP Switch Manager -->
+
+No YAML is required for basic usage.
+
+---
+
+## 🖧 Port Display
+
+Ports are rendered as individual elements representing physical
+interfaces on the switch.
+
+Each port can display:
+- Link state
+- Speed
+- Admin / operational status
+- Custom labels
+
+Ports update automatically as SNMP data changes.
+
+---
+
+## 🎨 Port Coloring Modes
+
+The card supports **two coloring modes**.
+
+### Status-Based Coloring
+
+Ports are colored based on operational state:
+
+- Green: Link up
+- Red: Link down
+- Gray: Disconnected / not present
+- Orange: Administratively down
+
+<!-- IMAGE: Ports colored by status -->
+
+---
+
+### Speed-Based Coloring
+
+Ports are colored based on negotiated link speed:
+
+- Gray: Unknown / disconnected
+- Red: 10 Mbps
+- Orange: 100 Mbps
+- Green: 1 Gbps
+- Blue: 10 Gbps+
+
+<!-- IMAGE: Ports colored by speed -->
+
+You can switch modes at any time without reloading the card.
+
+---
+
+## 🔌 Uplink Ports
+
+Uplink ports can be:
+- Identified automatically
+- Displayed separately
+- Styled independently
+
+This helps distinguish backbone links from access ports.
+
+<!-- IMAGE: Uplink ports separated from regular ports -->
+
+---
+
+## 🧩 Layout Editor
+
+The Layout Editor allows fine-grained control over port placement.
+
+You can:
+- Arrange ports by row
+- Use numeric or odd/even ordering
+- Manually position ports
+- Reset layouts at any time
+
+<!-- IMAGE: Layout editor UI -->
+
+Custom layouts are stored per card instance.
+
+---
+
+## 🧪 Diagnostics Panel
+
+The Diagnostics Panel displays **switch-level health metrics**
+directly on the card.
+
+It is designed to be:
+- Conservative by default
+- High signal
+- Free of clutter
+
+<!-- IMAGE: Diagnostics panel visible on card -->
+
+---
+
+### Default Diagnostics
+
+By default, the card displays:
+
+**Environment**
+- Temperature
+- Temperature status
+
+**PoE**
+- Used budget
+- Remaining budget
+
+Only diagnostics that **exist on the switch** are shown.
+
+---
+
+## 🎯 Selecting Diagnostics (Attributes Mode)
+
+When using Attributes Mode:
+
+1. Enable **Show Diagnostics**
+2. Add a diagnostic entry
+3. Select the entity (Environment or PoE)
+4. Choose the attribute to display
+
+This allows precise control over what appears on the card.
+
+<!-- IMAGE: Attribute selector for diagnostics -->
+
+---
+
+## ⚙️ Card Options Summary
+
+The card exposes a large number of options, including:
+
+- Port coloring mode
+- Port spacing and sizing
+- Label behavior
+- Uplink handling
+- Diagnostics visibility
+- Layout controls
+
+Most users can rely on defaults.
+
+Advanced users can customize nearly every aspect.
+
+---
+
+## ⭐ Recommended Setup
+
+For the best experience:
+
+- Use **Attributes Mode**
+- Enable Environment and PoE diagnostics
+- Enable the Diagnostics Panel
+- Use speed-based coloring for quick visibility
+
+This provides maximum insight with minimal clutter.
+
+---
+
+## 🧠 Key Takeaways
+
+- The card is optimized for **visual monitoring**
+- Attributes Mode unlocks advanced diagnostics selection
+- Defaults are intentionally conservative
+- Layout customization is optional, not required
+
+---
+
+## 🚀 Next Step
+
+For advanced scenarios and edge cases, continue to:
+
+🛠️ **[Troubleshooting](Troubleshooting)**
