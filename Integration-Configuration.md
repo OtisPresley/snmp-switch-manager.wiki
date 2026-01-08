@@ -180,4 +180,4 @@ and how they appear in Home Assistant and the card.
 
 👉 Continue to:
 
-🧪 **[Diagnostics & Sensors](Diagnostics-and-Sensors)**
+🧪 **[Diagnostics & Sensors](Diagnostics)**
