@@ -91,6 +91,12 @@ Ports are colored based on operational state:
 
 <img width="318" height="96" alt="image" src="https://github.com/user-attachments/assets/1ec6b958-7023-448d-963f-27e9dbe3c5bd" />
 
+#### Default colors:
+- 🟩 **Green** — Admin: Up · Oper: Up  
+- 🟥 **Red** — Admin: Up · Oper: Down  
+- 🟧 **Orange** — Admin: Down · Oper: Down  
+- ⬜ **Gray** — Admin: Up · Oper: Not Present  
+
 ---
 
 ### Speed-Based Coloring
@@ -107,6 +113,20 @@ Ports are colored based on negotiated link speed:
 
 You can switch modes at any time without reloading the card.
 
+#### Default colors:
+
+- <img src="https://singlecolorimage.com/get/9ca3af/18x18" width="18" height="18" style="vertical-align:middle" /> **Gray** — 10 Mbps
+- <img src="https://singlecolorimage.com/get/f59e0b/18x18" width="18" height="18" style="vertical-align:middle" /> **Orange** — 100 Mbps
+- <img src="https://singlecolorimage.com/get/22c55e/18x18" width="18" height="18" style="vertical-align:middle" /> **Green** — 1 Gbps
+- <img src="https://singlecolorimage.com/get/14b8a6/18x18" width="18" height="18" style="vertical-align:middle" /> **Teal** — 2.5 Gbps
+- <img src="https://singlecolorimage.com/get/0ea5e9/18x18" width="18" height="18" style="vertical-align:middle" /> **Cyan** — 5 Gbps
+- <img src="https://singlecolorimage.com/get/3b82f6/18x18" width="18" height="18" style="vertical-align:middle" /> **Blue** — 10 Gbps
+- <img src="https://singlecolorimage.com/get/6366f1/18x18" width="18" height="18" style="vertical-align:middle" /> **Indigo** — 20 Gbps
+- <img src="https://singlecolorimage.com/get/8b5cf6/18x18" width="18" height="18" style="vertical-align:middle" /> **Violet** — 25 Gbps
+- <img src="https://singlecolorimage.com/get/a855f7/18x18" width="18" height="18" style="vertical-align:middle" /> **Purple** — 40 Gbps
+- <img src="https://singlecolorimage.com/get/d946ef/18x18" width="18" height="18" style="vertical-align:middle" /> **Fuchsia** — 50 Gbps
+- <img src="https://singlecolorimage.com/get/ec4899/18x18" width="18" height="18" style="vertical-align:middle" /> **Pink** — 100 Gbps
+- <img src="https://singlecolorimage.com/get/ef4444/18x18" width="18" height="18" style="vertical-align:middle" /> **Red** — Disconnected or unsupported speed
 ---
 
 ## 🔌 Uplink Ports
