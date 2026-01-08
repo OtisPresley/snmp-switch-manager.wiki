@@ -155,6 +155,29 @@ Custom layouts are stored per card instance.
 > - Changing port order (Odd/Even vs Numeric) reflows ports instantly.
 > - Resetting positions regenerates layout JSON immediately and keeps the JSON editor open.
 
+### Generated configuration
+The Layout Editor produces standard configuration values such as:
+
+```yaml
+ports_scale: 1
+port_positions:
+  Gi1/0/1: { x: 120, y: 80 }
+  Gi1/0/2: { x: 150, y: 80 }
+```
+
+#### ❌ What was removed (and should NOT appear anywhere)
+The following options are **no longer used** and should not be documented:
+
+- `ports_offset_x`
+- `ports_offset_y`
+
+Alignment and positioning are now handled entirely through:
+- `ports_scale`
+- `port_positions`
+- Layout Editor interactions
+
+This keeps the configuration simpler and avoids confusion or save-time validation issues.
+
 ---
 
 ## 🧪 Diagnostics Panel
