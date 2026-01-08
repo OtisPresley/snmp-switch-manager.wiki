@@ -117,6 +117,10 @@ You can switch modes at any time without reloading the card.
 - <img src="https://singlecolorimage.com/get/ec4899/18x18" width="18" height="18" style="vertical-align:middle" /> **Pink** — 100 Gbps
 - <img src="https://singlecolorimage.com/get/ef4444/18x18" width="18" height="18" style="vertical-align:middle" /> **Red** — Disconnected
 
+> ℹ️ Speed values are automatically parsed from SNMP attributes and normalized.
+> The card supports both numeric (e.g. `2500`, `100000`) and textual
+> representations (e.g. `2.5G`, `25Gbps`, `100G`).
+
 ---
 
 ## 🔌 Uplink Ports
