@@ -7,10 +7,12 @@
 - ⚙️ [Integration Configuration](Integration-Configuration)
 
 ## 🧪 Diagnostics
-- 🌡️ [Diagnostics](Diagnostics)
+- 🌡️ [Diagnostics & Sensors](Diagnostics)
+- 🖧 [Supported Switches](Supported-Switches)
 
 ## 🎛️ Lovelace Card
 - 🖧 [Lovelace Card](Lovelace-Card)
 
 ## 🛠️ Help
 - ❓ [Troubleshooting](Troubleshooting)
+- 📖 [FAQ](FAQ)
