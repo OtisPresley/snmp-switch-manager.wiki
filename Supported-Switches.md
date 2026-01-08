@@ -4,6 +4,11 @@ managed network switches using **standard SNMP**.
 This page explains what “supported” means, which switches are known
 to work well, and what limitations to expect.
 
+> 🚀 **New to SNMP Switch Manager?**  
+> If you haven’t already, start with 📦 **[Installation](Installation)** and  
+> ⚙️ **[Integration Configuration](Integration-Configuration)** to ensure
+> everything is set up correctly.
+
 ---
 
 ## 🧭 What “Supported” Means
