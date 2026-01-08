@@ -117,7 +117,7 @@ Controls switch-level health and diagnostic data.
 | Enable PoE Diagnostics | Power usage and budgets |
 | Diagnostics Mode | Attributes or Sensors |
 
-<!-- IMAGE: Diagnostics options -->
+<img width="470" height="328" alt="image" src="https://github.com/user-attachments/assets/aa8c1830-d895-4a4a-b9bc-947362dda314" />
 
 ---
 
@@ -132,7 +132,7 @@ Available metrics include:
 
 PoE diagnostics are **switch-level**, not per-port.
 
-<!-- IMAGE: PoE diagnostics entity -->
+<img width="558" height="637" alt="image" src="https://github.com/user-attachments/assets/13b3f4ed-0efb-4b6a-b516-053620e50286" />
 
 ---
 
@@ -148,7 +148,7 @@ Use cases:
 
 These diagnostics integrate seamlessly with the Diagnostics Panel.
 
-<!-- IMAGE: Custom diagnostic OID configuration -->
+<img width="588" height="757" alt="image" src="https://github.com/user-attachments/assets/94d0c4e5-cda5-45a0-b4f7-9df0399e8b45" />
 
 ---
 
