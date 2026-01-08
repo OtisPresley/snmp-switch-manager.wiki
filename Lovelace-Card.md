@@ -432,6 +432,8 @@ The card exposes a large number of options:
   Advanced users can customize nearly every aspect.
 
   ### Example 1:
+  
+  <img width="1149" height="363" alt="image" src="https://github.com/user-attachments/assets/0c292f37-d4c9-45e9-8bfb-dffd88c07b4a" />
 
    ```yaml
     type: custom:snmp-switch-manager-card
