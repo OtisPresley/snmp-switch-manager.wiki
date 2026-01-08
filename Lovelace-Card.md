@@ -266,16 +266,6 @@ These hints adapt based on the current view and enabled features, helping keep t
 
 ---
 
-## 🧠 Performance Notes
-
-- The history graph does **not auto-refresh** continuously
-- A manual refresh button is provided to:
-  - Improve dashboard performance
-  - Avoid flickering or unpredictable redraw behavior
-- This mirrors the behavior of a standalone Statistics Graph card while keeping the UI lightweight
-
----
-
 ## ⚙️ Card Options
 
 The card exposes a large number of options:
