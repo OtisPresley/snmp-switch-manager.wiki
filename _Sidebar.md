@@ -7,7 +7,7 @@
 - ⚙️ [Integration Configuration](Integration-Configuration)
 
 ## 🧪 Diagnostics
-- 🌡️ [Diagnostics & Sensors](Diagnostics-and-Sensors)
+- 🌡️ [Diagnostics](Diagnostics)
 
 ## 🎛️ Lovelace Card
 - 🖧 [Lovelace Card](Lovelace-Card)
