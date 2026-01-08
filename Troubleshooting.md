@@ -1,5 +1,3 @@
-# Troubleshooting
-
 ## Sensors Showing `Unknown`
 
 Common causes:
