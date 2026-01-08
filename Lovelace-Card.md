@@ -505,13 +505,7 @@ The card exposes a large number of options:
    ```
   ### Example 2: Using vertical stack card showing the switch ports duplicated with the first row showing port state colors and the second row showing port speed colors.** Thanks to [@larieu](https://github.com/larieu) for contributing this.
 
-   <table>
-    <tr>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/otispresley/snmp-switch-manager/main/assets/screenshot16.png" width="250">
-      </td>
-    </tr>
-  </table>
+   <img width="524" height="771" alt="image" src="https://github.com/user-attachments/assets/fb7eee8f-68ba-42f4-b6a9-ff77449ae9fe" />
 
   **24 port switch:**
   ```yaml
