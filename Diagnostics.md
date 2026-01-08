@@ -4,6 +4,11 @@ and the Lovelace card.
 
 Diagnostics provide insight into **switch health**, not individual ports.
 
+> 🚀 **New to SNMP Switch Manager?**  
+> If you haven’t already, start with 📦 **[Installation](Installation)** and  
+> ⚙️ **[Integration Configuration](Integration-Configuration)** to ensure
+> everything is set up correctly.
+
 ---
 
 ## 🧭 Overview
