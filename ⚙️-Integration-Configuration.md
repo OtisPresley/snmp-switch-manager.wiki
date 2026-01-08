@@ -1,5 +1,3 @@
-# ⚙️ Integration Configuration
-
 This page explains how **SNMP Switch Manager** is configured inside
 Home Assistant and how your choices affect entity creation,
 diagnostics, and the Lovelace card.
