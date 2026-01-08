@@ -16,5 +16,5 @@
 
 ---
 
-> SNMP Switch Manager is a read-only Home Assistant integration for
+> SNMP Switch Manager is a Home Assistant integration for
 > monitoring managed network switches using SNMP.
