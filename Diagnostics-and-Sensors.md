@@ -1,4 +1,4 @@
-# 🧪 Diagnostics & Sensors
+🧪 Diagnostics & Sensors
 
 This page explains the **switch-level diagnostics** exposed by
 SNMP Switch Manager and how they appear in Home Assistant
