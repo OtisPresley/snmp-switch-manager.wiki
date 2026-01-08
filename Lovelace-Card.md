@@ -136,6 +136,25 @@ You can:
 
 Custom layouts are stored per card instance.
 
+### What it does
+- Enables **visual drag-and-drop positioning** of ports
+- Supports precise alignment over custom background images
+- Eliminates trial-and-error placement using raw coordinates
+
+### How to use
+1. Enable **Layout Editor** in the card editor
+2. Use the on-card tools to:
+   - Move ports
+   - Adjust scale and offsets
+   - Define port grouping and order
+3. When finished, click the **close (✕) button** on the card to exit Layout Editor instantly
+4. Save the card configuration to persist changes
+
+> ℹ️ Layout Editor controls only affect layout behavior and do not change port data or device state.
+> ℹ️ Layout Editor updates apply immediately.
+> - Changing port order (Odd/Even vs Numeric) reflows ports instantly.
+> - Resetting positions regenerates layout JSON immediately and keeps the JSON editor open.
+
 ---
 
 ## 🧪 Diagnostics Panel
