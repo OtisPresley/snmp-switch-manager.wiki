@@ -1,5 +1,3 @@
-# Integration Configuration
-
 Each switch is configured independently using the
 **Device Options** menu in Home Assistant.
 
