@@ -42,31 +42,16 @@ Exact steps vary by vendor.
 
 ## 📥 Install via HACS (Recommended)
 
-SNMP Switch Manager is distributed through **HACS**.
+SNMP Switch Manager is distributed through **HACS** and can be installed
+directly into your Home Assistant instance.
 
-### Steps
+[![Open your Home Assistant instance and show the repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=OtisPresley&repository=snmp-switch-manager)
 
-1. Open **HACS**
-2. Go to **Integrations**
-3. Search for **SNMP Switch Manager**
-4. Click **Download**
-5. Restart Home Assistant
+After installation, restart Home Assistant and add the integration:
 
-<!-- IMAGE: HACS integration search and install screen -->
+[![Open your Home Assistant instance and add this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=snmp_switch_manager)
 
-Once installed, the integration will be available in the
-Home Assistant device setup flow.
-
----
-
-## ➕ Add the Integration
-
-After restarting:
-
-1. Go to **Settings → Devices & Services**
-2. Click **Add Integration**
-3. Search for **SNMP Switch Manager**
-4. Follow the setup wizard
+<!-- IMAGE: HACS repository page showing SNMP Switch Manager -->
 
 You will be prompted for:
 - 🌐 Switch IP address
