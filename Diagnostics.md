@@ -42,7 +42,7 @@ Depending on the switch model, available metrics may include:
 > 💡 Not all switches expose all metrics.  
 > Only values supported by your switch will appear.
 
-<!-- IMAGE: Environment entity with attributes expanded -->
+<img width="560" height="811" alt="image" src="https://github.com/user-attachments/assets/d01b0d28-04fe-4dad-bec9-8b0c9d5c5161" />
 
 ---
 
@@ -62,7 +62,7 @@ Example attributes:
 
 This mode is **recommended** for most users.
 
-<!-- IMAGE: Attributes dropdown showing environment metrics -->
+<img width="560" height="341" alt="image" src="https://github.com/user-attachments/assets/7d19ffc0-c060-47a9-979b-62e721b57506" />
 
 ---
 
@@ -79,7 +79,7 @@ Typical sensors:
 - `sensor.switch_cpu_utilization`
 - `sensor.switch_memory_available`
 
-<!-- IMAGE: Individual environment sensors list -->
+<img width="2" height="5" alt="image" src="https://github.com/user-attachments/assets/1bb384c6-9f8f-4def-87e4-931ea495c7ad" />
 
 ---
 
@@ -97,7 +97,7 @@ PoE diagnostics are only created if:
 - The switch supports PoE
 - PoE diagnostics are enabled in Device Options
 
-<!-- IMAGE: PoE diagnostics entity -->
+<img width="547" height="634" alt="image" src="https://github.com/user-attachments/assets/6428e090-9fd1-403c-852e-ff23de3d73d0" />
 
 ---
 
@@ -137,7 +137,7 @@ It is designed to:
 - Avoid clutter
 - Display only values that exist
 
-<!-- IMAGE: Lovelace card showing diagnostics panel -->
+<img width="345" height="358" alt="image" src="https://github.com/user-attachments/assets/f225efb7-b089-4417-b1c7-ce2a5bce7e79" />
 
 ---
 
@@ -171,7 +171,7 @@ When using Attributes Mode:
 
 This allows **precise control** over what appears on the card.
 
-<!-- IMAGE: Attribute selector UI in card -->
+<img width="739" height="421" alt="image" src="https://github.com/user-attachments/assets/7dc23803-0572-469e-966f-f7b6afa59ec1" />
 
 ---
 
@@ -190,7 +190,7 @@ Custom diagnostics:
 - Can be used in the Diagnostics Panel
 - Respect Attributes vs Sensors mode
 
-<!-- IMAGE: Custom diagnostic OID configuration -->
+<img width="592" height="766" alt="image" src="https://github.com/user-attachments/assets/ae7decc4-fedf-4a1e-9771-d6c1570efaee" />
 
 ---
 
