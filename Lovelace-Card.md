@@ -125,8 +125,6 @@ The **Outline port labels** option adds a subtle black outline to labels for imp
 
 The port information popup provides a consolidated view of interface details.
 
----
-
 ### Attributes vs Sensors Mode
 
 As of **v0.4.0**, the popup displays interface information consistently in both:
@@ -135,14 +133,6 @@ As of **v0.4.0**, the popup displays interface information consistently in both:
 - **Sensors mode**
 
 All available interface data is shown when present, ensuring parity between modes.
-
----
-
-### PoE Readiness
-
-While per-interface PoE sensors are not currently provided by the integration,
-the card is prepared to display them automatically once available,
-without requiring further card changes.
 
 ---
 
