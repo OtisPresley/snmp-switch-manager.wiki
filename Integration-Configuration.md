@@ -112,6 +112,25 @@ Device Options are grouped by function.
 
 ---
 
+### 🖱️ Interface IP Display
+
+SNMP Switch Manager provides fine-grained control over how IP addresses are displayed on interfaces.
+
+#### Hide IP field on Physical Interfaces
+
+When enabled, IP addresses are hidden on interfaces classified as **physical** ports.
+
+This is useful for switches that expose their management or VLAN IP address on an interface
+that appears to be a physical port (for example, `GigabitEthernet3` on some Zyxel models).
+
+**Behavior:**
+- Physical interfaces → IP field hidden
+- Virtual / logical interfaces (VLAN, management, SVI) → IP field shown
+
+This option affects **display only** and does not change SNMP polling or entity creation.
+
+---
+
 ### 🧪 Diagnostics Options
 
 Controls switch-level health and diagnostic data.
