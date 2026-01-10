@@ -29,6 +29,16 @@ be used with Sensors Mode.
 
 <img width="1154" height="361" alt="image" src="https://github.com/user-attachments/assets/99446822-bd6e-4415-9b5d-fe889c1cb3a0" />
 
+### IP Address Display on Ports
+
+If an interface appears to be a physical port but shows a management or VLAN IP,
+enable:
+
+**Device Options → Interface Management → Hide IP field on Physical Interfaces**
+
+This prevents IP addresses from appearing on physical port tiles while still
+showing them on logical interfaces.
+
 ---
 
 ## 📦 Installation
