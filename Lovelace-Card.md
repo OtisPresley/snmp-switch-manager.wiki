@@ -237,6 +237,41 @@ When **Panel width** is set to a value greater than `0`:
 
 ---
 
+## 🏷️ Port Labels
+
+Port labels provide flexible identification of interfaces in both Panel and List views.
+
+### Numeric Labels
+
+When **Labels: numbers only** is enabled, numeric labels can now be sourced from:
+
+- **Index** (default)
+- **Port name**
+
+Use the **Numbers from** selector to choose the source.
+
+#### Port Name Number Extraction
+
+When **Port name** is selected, the card extracts the **right-most numeric portion** of the interface name.
+
+Examples:
+
+- `Te1/0/1` → `1`
+- `Gi1/0/12` → `12`
+- `GigabitEthernet 3` → `3`
+
+This works across vendor naming conventions and multi-gig interfaces.
+
+### Label Outline
+
+The **Outline port labels** option adds a subtle black outline to labels for improved contrast.
+
+- Applies to **all label types**
+- Useful for bright or detailed background images
+- Available whenever port labels are enabled
+
+---
+
 ## 🧪 Diagnostics Panel
 
 The Diagnostics Panel displays **switch-level health metrics**
