@@ -131,6 +131,29 @@ This option affects **display only** and does not change SNMP polling or entity 
 
 ---
 
+### 🖱️ Port Type Attribute
+
+Each interface includes a `Port Type` attribute to help distinguish between physical and logical interfaces.
+
+#### Possible values
+- **physical** – A real switch port participating in forwarding/bridging
+- **virtual** – A logical interface such as VLAN, management, SVI, or aggregate
+- **unknown** – Unable to classify reliably
+
+#### How Port Type is determined
+Port Type is derived from SNMP data using:
+- Interface type (`ifType`)
+- Bridge membership (when available)
+- Vendor-safe heuristics
+
+Interface names alone are **not** used to determine Port Type, as vendors may name
+logical interfaces similarly to physical ports.
+
+The Port Type attribute is always shown and can be used by the Lovelace card
+and future UI features.
+
+---
+
 ### 🧪 Diagnostics Options
 
 Controls switch-level health and diagnostic data.
