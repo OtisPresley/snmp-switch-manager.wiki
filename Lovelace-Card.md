@@ -148,7 +148,7 @@ This helps distinguish backbone links from access ports.
 
 ## 🧩 Layout Editor
 
-The Layout Editor allows fine-grained control over port placement.
+The Layout Editor allows precise visual alignment of switch ports with a real or custom switch faceplate image.
 
 You can:
 - Arrange ports by row
@@ -201,6 +201,39 @@ Alignment and positioning are now handled entirely through:
 - Layout Editor interactions
 
 This keeps the configuration simpler and avoids confusion or save-time validation issues.
+
+### Ports and Uplinks as Containers
+
+Both **Ports** and **Uplinks** boxes behave as true containers:
+
+- Moving a box moves all ports inside it
+- Resizing a box scales the ports **smoothly and continuously**
+- Ports always remain fully inside their box
+- Boxes fit tightly around ports with **no internal margin**
+- Ports and Uplinks behave **identically**
+
+This enables clean, intuitive grouping and alignment without snapping, jumping, or delayed repositioning.
+
+
+### Automatic Panel Scaling
+
+When **Panel width** is set to `0`:
+
+- The card automatically scales to the available dashboard width
+- Panel height is derived from actual content
+- Background images retain their correct aspect ratio
+- No unused vertical space is added below the switch
+- Exiting the Layout Editor does **not** change port size or position
+
+This mode is ideal for responsive dashboards and large displays.
+
+### Manual Panel Width
+
+When **Panel width** is set to a value greater than `0`:
+
+- The panel uses a fixed width in pixels
+- Layout and scaling remain fully deterministic
+- Useful when exact physical proportions are required
 
 ---
 
