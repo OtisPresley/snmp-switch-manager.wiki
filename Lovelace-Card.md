@@ -86,6 +86,41 @@ Ports update automatically as SNMP data changes.
 
 ---
 
+## 🏷️ Port Labels
+
+Port labels provide flexible identification of interfaces in both Panel and List views.
+
+### Numeric Labels
+
+When **Labels: numbers only** is enabled, numeric labels can now be sourced from:
+
+- **Index** (default)
+- **Port name**
+
+Use the **Numbers from** selector to choose the source.
+
+#### Port Name Number Extraction
+
+When **Port name** is selected, the card extracts the **right-most numeric portion** of the interface name.
+
+Examples:
+
+- `Te1/0/1` → `1`
+- `Gi1/0/12` → `12`
+- `GigabitEthernet 3` → `3`
+
+This works across vendor naming conventions and multi-gig interfaces.
+
+### Label Outline
+
+The **Outline port labels** option adds a subtle black outline to labels for improved contrast.
+
+- Applies to **all label types**
+- Useful for bright or detailed background images
+- Available whenever port labels are enabled
+
+---
+
 ## 🎨 Port Coloring Modes
 
 The card supports **two coloring modes**.
@@ -107,6 +142,10 @@ Ports are colored based on operational state and are customizable in the card co
 ### Speed-Based Coloring
 
 Ports are colored based on negotiated link speed but are customizable in the card configuration.
+- A new **Show all supported speeds** option displays all known speed tiers,
+  even if they are not currently detected on the device
+- The **Admin Down** color is always available
+- The **Disconnected** color is always available
 
 <img width="318" height="96" alt="image" src="https://github.com/user-attachments/assets/c06c78bb-5b1f-4c28-9319-478527b70963" />
 
@@ -234,41 +273,6 @@ When **Panel width** is set to a value greater than `0`:
 - The panel uses a fixed width in pixels
 - Layout and scaling remain fully deterministic
 - Useful when exact physical proportions are required
-
----
-
-## 🏷️ Port Labels
-
-Port labels provide flexible identification of interfaces in both Panel and List views.
-
-### Numeric Labels
-
-When **Labels: numbers only** is enabled, numeric labels can now be sourced from:
-
-- **Index** (default)
-- **Port name**
-
-Use the **Numbers from** selector to choose the source.
-
-#### Port Name Number Extraction
-
-When **Port name** is selected, the card extracts the **right-most numeric portion** of the interface name.
-
-Examples:
-
-- `Te1/0/1` → `1`
-- `Gi1/0/12` → `12`
-- `GigabitEthernet 3` → `3`
-
-This works across vendor naming conventions and multi-gig interfaces.
-
-### Label Outline
-
-The **Outline port labels** option adds a subtle black outline to labels for improved contrast.
-
-- Applies to **all label types**
-- Useful for bright or detailed background images
-- Available whenever port labels are enabled
 
 ---
 
