@@ -148,11 +148,11 @@ The detected Port Type is always exposed as an **interface attribute** and is us
 
 ---
 
-## 📶 Bandwidth Sensors
+### 📶 Bandwidth Sensors
 
 Bandwidth collection can operate in one of two modes, configured per device.
 
-### Attributes Mode
+#### Attributes Mode
 - Bandwidth values are exposed as **attributes** on the corresponding interface entities
 - No long-term history is recorded
 - No additional sensor entities are created
@@ -160,7 +160,7 @@ Bandwidth collection can operate in one of two modes, configured per device.
 This mode is lightweight and suitable when bandwidth data is only needed for
 real-time display or conditional logic.
 
-### Sensors Mode
+#### Sensors Mode
 - Separate sensor entities are created for each eligible interface:
   - RX Throughput (bits per second)
   - TX Throughput (bits per second)
@@ -179,7 +179,7 @@ real-time display or conditional logic.
 > It is strongly recommended to use **Bandwidth Include / Exclude rules**
 > to limit which interfaces generate sensors.
 
-### Bandwidth Include / Exclude Rules
+#### Bandwidth Include / Exclude Rules
 - Apply **only** to bandwidth sensor creation
 - Are **independent** of Interface Include / Exclude rules
 - Apply immediately and persist across restarts
