@@ -171,9 +171,15 @@ Available metrics include:
 - Remaining budget (W)
 - Total budget (W)
 
-PoE diagnostics are **switch-level**, not per-port.
+PoE diagnostics are **switch-level**, with a separate setting for creating sensors per-port.
 
 <img width="558" height="637" alt="image" src="https://github.com/user-attachments/assets/13b3f4ed-0efb-4b6a-b516-053620e50286" />
+
+> ℹ️ When PoE is enabled in **Sensors** mode, an additional option may be available to create
+> **per-port PoE Power (W) sensors**.
+>
+> This option is disabled by default and only applies to **PoE-capable physical interfaces**.
+> Non-PoE interfaces (e.g. Te ports) will not generate PoE sensors.
 
 ---
 
