@@ -112,45 +112,39 @@ Device Options are grouped by function.
 
 ---
 
-### 🖱️ Interface IP Display
+### 🌐 Interface IP Display
 
-SNMP Switch Manager provides fine-grained control over how IP addresses are displayed on interfaces.
+This option controls whether IP addresses are shown on interface entities.
 
-#### Hide IP field on Physical Interfaces
+**Location:**
+Device Options → Interface Management → Interface IP Display
 
-When enabled, IP addresses are hidden on interfaces classified as **physical** ports.
+When enabled:
+- IP addresses are **hidden** on interfaces classified as **physical**
+- IP addresses remain visible on **virtual** interfaces (VLANs, management, SVIs)
 
-This is useful for switches that expose their management or VLAN IP address on an interface
-that appears to be a physical port (for example, `GigabitEthernet3` on some Zyxel models).
+This prevents management or SVI IPs from appearing on physical port tiles for switches that expose them this way (e.g. Zyxel).
 
-**Behavior:**
-- Physical interfaces → IP field hidden
-- Virtual / logical interfaces (VLAN, management, SVI) → IP field shown
+> ℹ️ This option is **display-only** and does not affect SNMP polling or entity creation.
 
-This option affects **display only** and does not change SNMP polling or entity creation.
+> ⚠️ Disabled by default to preserve existing behavior.
 
 ---
 
-### 🖱️ Port Type Attribute
+### 🔌 Interface Port Type Classification
 
-Each interface includes a `Port Type` attribute to help distinguish between physical and logical interfaces.
+Interfaces are automatically classified into one of the following **Port Types**:
 
-#### Possible values
-- **physical** – A real switch port participating in forwarding/bridging
-- **virtual** – A logical interface such as VLAN, management, SVI, or aggregate
-- **unknown** – Unable to classify reliably
+- **`physical`** – Front-panel switch ports (Ethernet, SFP, etc.)
+- **`virtual`** – Logical interfaces such as VLANs, SVIs, loopbacks, or management interfaces
+- **`unknown`** – Interfaces that cannot be reliably classified
 
-#### How Port Type is determined
-Port Type is derived from SNMP data using:
-- Interface type (`ifType`)
-- Bridge membership (when available)
+Port Type classification is derived from SNMP data including:
+- `ifType`
+- Bridge participation
 - Vendor-safe heuristics
 
-Interface names alone are **not** used to determine Port Type, as vendors may name
-logical interfaces similarly to physical ports.
-
-The Port Type attribute is always shown and can be used by the Lovelace card
-and future UI features.
+The detected Port Type is always exposed as an **interface attribute** and is used internally to control display and sensor behavior.
 
 ---
 
