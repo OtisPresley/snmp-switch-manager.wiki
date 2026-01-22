@@ -96,6 +96,24 @@ based on testing and user reports:
 > 💡 Inclusion here means **tested or reported working**, not
 > that every feature is available on every model.
 
+### Araknis 310 Series (Tested)
+- Interfaces (physical ports, SFP)
+- Link state (admin / oper)
+- Port speed detection
+- VLAN awareness
+- PoE status and power usage
+- System uptime
+- Hostname / manufacturer identification
+
+### Huawei Quidway
+- Interfaces (physical ports, SFP)
+- Link state (admin / oper)
+- Port speed detection
+- VLAN awareness
+- PoE status and budget reporting
+- System uptime
+- Environmental temperature sensors (via Huawei ENTITY extensions)
+
 ---
 
 ## ⚠️ Feature Availability Varies
