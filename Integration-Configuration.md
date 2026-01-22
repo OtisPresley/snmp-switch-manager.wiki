@@ -148,6 +148,45 @@ The detected Port Type is always exposed as an **interface attribute** and is us
 
 ---
 
+## 📶 Bandwidth Sensors
+
+Bandwidth collection can operate in one of two modes, configured per device.
+
+### Attributes Mode
+- Bandwidth values are exposed as **attributes** on the corresponding interface entities
+- No long-term history is recorded
+- No additional sensor entities are created
+
+This mode is lightweight and suitable when bandwidth data is only needed for
+real-time display or conditional logic.
+
+### Sensors Mode
+- Separate sensor entities are created for each eligible interface:
+  - RX Throughput (bits per second)
+  - TX Throughput (bits per second)
+  - RX Total (bytes)
+  - TX Total (bytes)
+- Full history and statistics are recorded by Home Assistant
+
+> ⚠️ **Sensor Count Warning**
+>
+> Enabling Bandwidth Sensors in **Sensors** mode can create a large number of entities:
+>
+> - **4 sensors per interface**
+> - A 24-port switch will create **96 bandwidth sensors**
+> - A 48-port switch will create **192 bandwidth sensors**
+>
+> It is strongly recommended to use **Bandwidth Include / Exclude rules**
+> to limit which interfaces generate sensors.
+
+### Bandwidth Include / Exclude Rules
+- Apply **only** to bandwidth sensor creation
+- Are **independent** of Interface Include / Exclude rules
+- Apply immediately and persist across restarts
+- Exclude rules always take precedence
+
+---
+
 ### 🧪 Diagnostics Options
 
 Controls switch-level health and diagnostic data.
