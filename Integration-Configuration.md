@@ -98,6 +98,45 @@ testing.
 
 Device Options are grouped by function.
 
+### 🔗 Connection & Name
+
+These options control how Home Assistant connects to the device and how it is identified.
+
+Location: Device Options → Connection & Name
+
+> ℹ️ Home Assistant option forms are not dynamic — all fields may be visible at once even if they don’t apply to your selected SNMP version.
+
+#### SNMP Version
+
+Choose which protocol to use for this device:
+
+  * **SNMP v2c** – community string authentication
+  * **SNMP v3** – user-based authentication (recommended when available)
+
+#### SNMP v2c Settings
+
+  * **Community** – the v2c community string for this device
+  * **Port** – UDP port (default: 161)
+
+#### SNMP v3 Settings
+
+  * **Username**
+  * **Security Level** (ex: `authNoPriv`, `authPriv`)
+  * **Authentication Protocol** (ex: SHA, MD5)
+  * **Authentication Password**
+  * **Privacy Protocol** (ex: DES, AES)
+  * **Privacy Password**
+
+#### Switching Between SNMP v2c and SNMP v3
+
+You can switch a device between v2c and v3 from Device Options without deleting and re-adding the device.
+
+Expected behavior:
+
+  * The device **remains the same Home Assistant device**
+  * Entities remain attached to the same device
+  * The integration reconnects using the new credentials after saving
+
 ---
 
 ### 🧩 General Options
