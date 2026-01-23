@@ -116,8 +116,6 @@ based on testing and user reports:
 
 ### pfSense
   * pfSense Firewall (FreeBSD-based)
-  * SNMP support primarily targets interface and system metrics
-  * Works well for monitoring interface status and bandwidth
   * Not a traditional switch; switch-specific diagnostics may not apply
 
 ---
