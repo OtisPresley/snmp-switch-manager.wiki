@@ -114,6 +114,12 @@ based on testing and user reports:
 - System uptime
 - Environmental temperature sensors (via Huawei ENTITY extensions)
 
+### pfSense
+  * pfSense Firewall (FreeBSD-based)
+  * SNMP support primarily targets interface and system metrics
+  * Works well for monitoring interface status and bandwidth
+  * Not a traditional switch; switch-specific diagnostics may not apply
+
 ---
 
 ## ⚠️ Feature Availability Varies
