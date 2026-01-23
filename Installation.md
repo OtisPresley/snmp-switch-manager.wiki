@@ -10,9 +10,9 @@ No advanced networking knowledge is required.
 Before installing, ensure you have:
 
 - 🏠 **Home Assistant** (2024.6 or newer recommended)
-- 🖧 A **managed network switch** with SNMP support
-- 🔑 An **SNMP community string** (SNMP v2c)
-- 🌐 Network connectivity between Home Assistant and the switch
+- 🖧 A **managed network switch**  (or SNMP-enabled network device) with SNMP support
+- 🔑 An **SNMP community string** (SNMP v2c **or** SNMP v3)
+- 🌐 Network connectivity between Home Assistant and the device
 
 > 💡 Most managed switches support SNMP out of the box, but it may
 > need to be enabled in the switch’s management interface.
@@ -21,20 +21,26 @@ Before installing, ensure you have:
 
 ## 🔐 SNMP Prerequisites (On Your Switch)
 
-SNMP Switch Manager uses **SNMP v2c**.
+SNMP Switch Manager supports:
+  * **SNMP v2c** (community string)
+  * **SNMP v3** (user + authentication/privacy settings)
 
 On your switch, you will typically need to:
-- Enable SNMP
-- Set a **read-write** community string, if possible
-- Allow access from your Home Assistant host
+
+  * Enable SNMP
+  * Allow access from your Home Assistant host
+  * Provide **read access** to interface tables
+
+Optional (recommended if supported/desired):
+
+  * Provide **write access** to support updating port descriptions (`ifAlias`) and toggling administrative state
 
 Exact steps vary by vendor.
 
 <img width="385" height="410" alt="image" src="https://github.com/user-attachments/assets/d676fd78-a7ee-49da-b16d-46be8e546270" />
 
-> ⚠️ **Security Tip**  
-> Use a read-only community string and restrict access to your
-> Home Assistant IP whenever possible.
+> ⚠️ Security Tip  
+> If you do not need write features, use read-only credentials and restrict access to your Home Assistant IP whenever possible.
 
 ---
 
