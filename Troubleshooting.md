@@ -10,6 +10,26 @@ Most issues are configuration-related and easy to resolve.
 
 ---
 
+## 🔐 SNMPv3 Authentication Fails
+
+If SNMPv3 is configured but the device won’t connect, common causes include:
+
+  * Wrong **auth protocol** (SHA vs MD5)
+  * Wrong **privacy protocol** (DES vs AES) when using `authPriv`
+  * Password policy limitations (length, allowed characters) enforced by the device
+  * Username/group configuration mismatch on the device
+
+### What to do
+
+  1. Verify SNMPv3 works from a shell using `snmpwalk`
+  2. Confirm the device’s supported protocols (many devices expose only SHA/MD5 and DES/AES options)
+  3. Re-check username + security level + passwords
+  4. Save Device Options and wait one polling interval
+
+> Tip: If `snmpwalk` works but the integration does not, double-check that Home Assistant is using the same SNMP version, security level, and protocols.
+
+---
+
 ## ❓ Sensors or Attributes Show `Unknown`
 
 This usually means the switch does **not expose** that metric via SNMP.
