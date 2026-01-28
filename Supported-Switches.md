@@ -112,11 +112,13 @@ based on testing and user reports:
 - VLAN awareness
 - PoE status and budget reporting
 - System uptime
-- Environmental temperature sensors (via Huawei ENTITY extensions)
+- Environmental temperature sensors
 
 ### pfSense
   * pfSense Firewall (FreeBSD-based)
   * Not a traditional switch; switch-specific diagnostics may not apply
+  * Environmental CPU and Memory monitoring
+  * Bandwidth monitoring
 
 ---
 
