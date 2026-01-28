@@ -96,7 +96,7 @@ based on testing and user reports:
 > 💡 Inclusion here means **tested or reported working**, not
 > that every feature is available on every model.
 
-### Araknis 310 Series (Tested)
+### Araknis 310 Series
 - Interfaces (physical ports, SFP)
 - Link state (admin / oper)
 - Port speed detection
