@@ -13,7 +13,7 @@ This Wiki is the **complete user guide** for:
 
 ---
 
-<img width="1150" height="448" alt="image" src="https://github.com/user-attachments/assets/56ac7b6a-53d6-4f4b-a9bb-edc4ad4ab241" />
+<img width="1150" height="418" alt="image" src="https://github.com/user-attachments/assets/56ac7b6a-53d6-4f4b-a9bb-edc4ad4ab241" />
 
 ---
 
