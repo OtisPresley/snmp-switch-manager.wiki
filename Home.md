@@ -1,138 +1,83 @@
-# 🖧 SNMP Switch Manager
+# 🖧 SNMP Switch Manager Documentation
 
-Welcome to the **SNMP Switch Manager** documentation.
+Welcome to the comprehensive user guide for **SNMP Switch Manager**—a powerful Home Assistant integration designed for monitoring, active port administration, and visualization of managed network switches.
 
-SNMP Switch Manager is a **Home Assistant integration** that provides
-deep visibility into managed network switches using **SNMP**, paired
-with a powerful **Lovelace card** designed specifically for switch
-visualization.
-
-This Wiki is the **complete user guide** for:
-- 🔧 The **SNMP Switch Manager integration**
-- 🎛️ The **SNMP Switch Manager Lovelace card**
+This wiki is your complete reference manual for:
+- 🔧 The **SNMP Switch Manager Home Assistant Integration**
+- 🎛️ The custom **SNMP Switch Manager Lovelace Card**
 
 ---
 
-<img width="1150" height="418" alt="image" src="https://github.com/user-attachments/assets/56ac7b6a-53d6-4f4b-a9bb-edc4ad4ab241" />
+> 📸 **[Screenshot Placeholder]**: *Interactive Lovelace Card showing physical port grids, active port admin switches, color-coded link speeds, PoE metrics, and a diagnostic panel.*
 
 ---
 
-## ✨ What SNMP Switch Manager Does
+## ✨ Core Capabilities
 
-SNMP Switch Manager allows Home Assistant to **monitor, visualize, and
-diagnose** managed network switches, including:
+SNMP Switch Manager enables you to **monitor, manage, and diagnose** your managed network switch hardware directly from Home Assistant:
 
-- 🔌 **Physical port status** (up, down, disconnected)
-- 🚀 **Port speed detection** (10M → 10G+)
-- 🧷 **VLAN and interface metadata**
-- ⚡ **Power over Ethernet (PoE)** usage and budgets
-- 🌡️ **Environmental health metrics**
-- 🧪 **Vendor-specific diagnostics**
-
-All data is collected using **standard SNMP**, making the integration
-compatible with a wide range of enterprise and prosumer switches.
-
----
-
-## 🎯 Design Goals
-
-SNMP Switch Manager is intentionally designed to be:
-
-- 🧠 **Smart** – avoids unnecessary entities
-- ⚡ **Efficient** – optimized polling and updates
-- 🎛️ **Visual** – ports appear in a physical layout
-- 🧩 **Flexible** – adapts to many switch vendors
-- 🏠 **Home Assistant–native** – follows HA best practices
+* 🎚️ **Active Port Administration**: Native `switch` entities for physical ports allow you to administratively turn switch ports **On** (Up) or **Off** (Down).
+* ⚡ **Interactive PoE Controls**: Real-time per-port Power over Ethernet (PoE) monitoring and active toggling to reboot hung IP devices or disable power output on specific ports.
+* 📶 **Advanced Bandwidth Tracking**: High-accuracy bandwidth sensors (RX/TX bits per second and cumulative RX/TX byte counters) with user-defined inclusion/exclusion filters.
+* 🌡️ **Chassis Health Metrics**: Consolidated environmental metrics including temperature sensors, fan speeds, CPU utilization, memory allocation, and power supply unit (PSU) status.
+* 🔄 **Dynamic OID Database**: A self-updating, background-running community database that automatically downloads the latest vendor MIB maps every 6 hours and reloads the integration seamlessly without requiring a Home Assistant restart.
+* 🚀 **Community PR Engine**: Define custom OIDs, interface classification tokens, or vendor filters in the integration's settings UI, then submit them directly to the main GitHub repository via an automated Pull Request using the secure **GitHub Device OAuth Flow**.
+* 🔑 **Enterprise Security**: Full support for both **SNMP v2c** (community strings) and **SNMP v3** (secure authentication via HMAC-SHA/MD5 and encryption via CBC-DES).
 
 ---
 
 ## 🧱 Architecture Overview
 
-SNMP Switch Manager consists of **two complementary components**:
+The system consists of **two complementary components** that work together:
 
-### 🔧 Home Assistant Integration
-- Communicates with the switch using SNMP
-- Collects port, VLAN, PoE, and diagnostics data
-- Exposes data as **entities and/or attributes**
+### 1. 🔧 Home Assistant Integration (this project)
+* Communicates with your switch via standard SNMP (v2c or v3).
+* Dynamically classifies ports (`physical`, `virtual`, or `unknown`).
+* Applies naming normalizations and exclusion filters.
+* Exposes data as clean, standardized Home Assistant entities and/or rich attributes.
+* Supports writing commands back to the switch to toggle link state, PoE, or update port descriptions.
 
-### 🎛️ Lovelace Card
-- Displays ports in a switch-like layout
-- Supports status-based and speed-based coloring
-- Shows selected diagnostics directly on the card
-- Provides advanced layout and grouping controls
-
-<img width="512" height="768" alt="image" src="https://github.com/user-attachments/assets/1fb42e1c-9eac-4f7e-8e2e-5d893b30c8f8" />
-
----
-
-## 🧠 Attributes Mode vs Sensors Mode
-
-SNMP Switch Manager supports **two operating modes** that control how
-data is exposed in Home Assistant:
-
-| Mode | Description |
-|------|------------|
-| 🧠 **Attributes Mode** | Fewer entities with rich attributes (recommended) |
-| 📊 **Sensors Mode** | Individual Home Assistant sensors for each metric |
-
-This choice affects:
-- 🔢 Entity count
-- 🧪 Diagnostic visibility
-- 🎛️ How the Lovelace card selects data
-
-➡️ Covered in depth in **Integration Configuration**.
+### 2. 🎛️ Lovelace Card (installed separately)
+* Renders a beautiful visual representation of the switch’s physical port layout.
+* Uses color coding to represent operational status and link speed (e.g. 10M, 100M, 1G, 10G+).
+* Displays environmental health graphs and PoE consumption directly on the dashboard.
+* Integrates quick actions and diagnostics panels dynamically.
 
 ---
 
-## 👥 Who This Is For
+## 🧠 Attributes Mode vs. Sensors Mode
 
-This integration is ideal for:
+One of the most important design features is how data is exposed inside Home Assistant. Depending on your system size and performance preferences, you can configure how metrics are stored:
 
-- 🏠 Home Assistant power users
-- 🧑‍💻 Home lab and networking enthusiasts
-- 🖧 Anyone running a managed switch with SNMP enabled
-
-You **do not** need:
-- ❌ SNMP MIB knowledge
-- ❌ Python experience
-- ❌ Enterprise networking expertise
-
----
-
-## 🧭 How to Use This Wiki
-
-For the best experience, read the pages **in order**:
-
-### 🚀 Start Here
-- 📦 **Installation**
-- ⚙️ **Integration Configuration**
-
-### 🔍 Then Explore
-- 🧪 **Diagnostics & Sensors**
-- 🎛️ **Lovelace Card**
-
-Advanced topics and troubleshooting are available if needed.
+| Capability | 🧠 Attributes Mode (Recommended) | 📊 Sensors Mode |
+| :--- | :--- | :--- |
+| **Description** | Rich data is stored as attributes on a small, fixed number of parent entities. | Standalone Home Assistant sensor entities are created for every individual metric. |
+| **Entity Count** | **Extremely Low**. A 48-port switch creates only ~50 entities. | **High**. A 48-port switch with bandwidth and PoE can create **250+ entities**. |
+| **History Logging** | Only operational status is tracked in HA recorder history. | Full historical graphs and statistics are maintained by Home Assistant for every metric. |
+| **Card Integration** | Highly optimized. Lovelace card extracts metrics directly from port attributes. | Works well, but requires additional entity-lookup mapping. |
+| **Use Case** | Best for high-performance home labs, large switches, and visual dashboards. | Best if you need to build automation triggers, historical graphs, or standard helper sensors. |
 
 ---
 
-## 🔗 Quick Navigation
+## 🧭 How to Navigate This Wiki
+
+For the best experience, we recommend reading through the documentation pages in order:
 
 ### 🚀 Getting Started
-- 📦 [Installation](Installation)
-- ⚙️ [Integration Configuration](Integration-Configuration)
+1. 📦 **[Installation & Prerequisites](Installation)** – Switch SNMP security setup, write permissions, and HACS download steps.
+2. ⚙️ **[Integration Configuration](Integration-Configuration)** – Step-by-step guide to the modular options menu, SNMP v3 fields, bandwidth rules, port renaming, and custom OIDs.
 
-### 🧪 Diagnostics & Compatibility
-- 🌡️ [Diagnostics & Sensors](Diagnostics)
-- 🖧 [Supported Switches](Supported-Switches)
+### 🧪 Diagnostics & Hardware Support
+3. 🌡️ **[Diagnostics & Health Metrics](Diagnostics)** – Comprehensive details about CPU, Memory, Fans, PSUs, PoE budgets, and the dynamic community OID database.
+4. 🖧 **[Supported Switch Matrix](Supported-Switches)** – List of verified devices, vendor-specific quirks, and how to verify your switch's active controls.
 
-### 🎛️ Visualization
-- 🖧 [Lovelace Card](Lovelace-Card)
+### 👥 Contributing & Sharing
+5. 🚀 **[Community Submissions](Community-Submissions)** – Learn how to contribute custom OIDs, interface classification tokens, and vendor filters back to the repository safely (preventing frivolous entries).
 
-### 🛠️ Help & Reference
-- ❓ [Troubleshooting](Troubleshooting)
-- 📖 [FAQ](FAQ)
+### 🛠️ Reference & Troubleshooting
+6. ❓ **[Troubleshooting Guide](Troubleshooting)** – Resolving SNMP v3 handshake errors, missing ports, slow updates, and write failures.
+7. 📖 **[FAQ](FAQ)** – Quick answers to common questions about security, OIDs, and customization.
 
 ---
 
-> 💡 **Tip**: Most users should start with **Attributes Mode** and the
-> Lovelace card for the best balance of performance and visibility.
+> 💡 **Tip**: We strongly recommend starting with **Attributes Mode** and setting up the **Lovelace Card** for the most premium, high-signal, and clean network dashboard experience.

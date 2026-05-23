@@ -1,104 +1,106 @@
-This page walks you through installing **SNMP Switch Manager** in
-Home Assistant and preparing your switch for use.
+# 📦 Installation & Switch Prerequisites
 
-No advanced networking knowledge is required.
-
----
-
-## ✅ Requirements
-
-Before installing, ensure you have:
-
-- 🏠 **Home Assistant** (2024.6 or newer recommended)
-- 🖧 A **managed network switch**  (or SNMP-enabled network device) with SNMP support
-- 🔑 An **SNMP community string** (SNMP v2c **or** SNMP v3)
-- 🌐 Network connectivity between Home Assistant and the device
-
-> 💡 Most managed switches support SNMP out of the box, but it may
-> need to be enabled in the switch’s management interface.
+This guide will walk you through the network prerequisites, switch-side security configurations, and Home Assistant installation steps required to successfully deploy **SNMP Switch Manager**.
 
 ---
 
-## 🔐 SNMP Prerequisites (On Your Switch)
+## 🔐 Switch Configuration (Prerequisites)
 
-SNMP Switch Manager supports:
-  * **SNMP v2c** (community string)
-  * **SNMP v3** (user + authentication/privacy settings)
+To allow Home Assistant to communicate with your switch, you must enable and configure **SNMP (Simple Network Management Protocol)** in your switch’s administration panel.
 
-On your switch, you will typically need to:
+### 1. Choose your SNMP Version
 
-  * Enable SNMP
-  * Allow access from your Home Assistant host
-  * Provide **read access** to interface tables
+SNMP Switch Manager supports both standard community-based connections and modern secure authentication:
 
-Optional (recommended if supported/desired):
-
-  * Provide **write access** to support updating port descriptions (`ifAlias`) and toggling administrative state
-
-Exact steps vary by vendor.
-
-<img width="385" height="410" alt="image" src="https://github.com/user-attachments/assets/d676fd78-a7ee-49da-b16d-46be8e546270" />
-
-> ⚠️ Security Tip  
-> If you do not need write features, use read-only credentials and restrict access to your Home Assistant IP whenever possible.
+* **SNMP v2c (Community-Based)**: 
+  * Uses a simple text credential called a **Community String**.
+  * Highly compatible and simple to set up.
+  * *Note: community strings are transmitted in cleartext over the local network.*
+* **SNMP v3 (User-Based Security - Recommended)**:
+  * Uses a secure **Username/Password** configuration with hashing and encryption.
+  * Supported Security Levels:
+    * `noAuthNoPriv`: Username authentication, no password, no encryption.
+    * `authNoPriv`: Username authentication with hashing (HMAC-SHA or HMAC-MD5), no encryption.
+    * `authPriv`: Username authentication with hashing AND encryption (CBC-DES).
 
 ---
 
-## 📥 Install via HACS (Recommended)
+### 2. Configure Access Rights (Read vs. Write)
 
-SNMP Switch Manager is distributed through **HACS** and can be installed
-directly into your Home Assistant instance.
+Configure the access permissions of your SNMP community or v3 user according to the features you want to use:
 
-[![Open your Home Assistant instance and show the repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=OtisPresley&repository=snmp-switch-manager)
+* **Read-Only Access (`ro` / read)**:
+  * Allows Home Assistant to monitor port states, link speeds, VLAN PVIDs, MAC counts, PoE consumption, CPU/Memory utilization, and temperatures.
+* **Read-Write Access (`rw` / write)**:
+  * **Required for active controls.** Allows Home Assistant switch entities to administratively enable/disable ports, toggle per-port PoE power output, and modify port alias descriptions (`ifAlias`) permanently on the switch.
 
-After installation, restart Home Assistant and add the integration:
-
-[![Open your Home Assistant instance and add this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=snmp_switch_manager)
-
-<!-- IMAGE: HACS repository page showing SNMP Switch Manager -->
-
-You will be prompted for:
-- 🌐 Switch IP address
-- 🔑 SNMP community string
-- ⏱️ Polling interval (optional)
-
-<img width="500" height="216" alt="image" src="https://github.com/user-attachments/assets/512ea915-afff-419f-b80e-f1556385b202" />
+> [!TIP]
+> **Network Security Best Practice**  
+> If you are using SNMP v2c (cleartext community strings) or wish to secure your network further, restrict your switch’s SNMP access ACL to permit connections **only** from the static IP address of your Home Assistant host.
 
 ---
 
-## 🔄 What Happens After Installation
-
-Once added:
-
-- The switch appears as a **device** in Home Assistant
-- Port, PoE, and diagnostic data is discovered automatically
-- Entities and attributes are created based on configuration mode
-
-No Lovelace configuration is required yet.
+> 📸 **[Screenshot Placeholder]**: *Example of a managed switch interface (e.g. Cisco SG or Ubiquiti EdgeSwitch) showing the SNMP v3 user configuration screen, highlighting where username, Auth protocol (SHA/MD5), and Priv protocol (DES) are entered.*
 
 ---
 
-## 🎛️ Lovelace Card (Installed Separately)
+## 📥 Home Assistant Installation
 
-The **SNMP Switch Manager Lovelace card** is installed separately
-and documented later.
+### Option A: HACS (Recommended)
 
-You can install and configure the integration **without** the card.
+Installing via the **Home Assistant Community Store (HACS)** is the easiest method and provides automatic update notifications:
 
-➡️ Card installation is covered in **Lovelace Card**.
+1. In the Home Assistant UI, navigate to **HACS → Integrations**.
+2. Click the three dots in the top-right corner and select **Custom Repositories**.
+3. Under **Repository**, enter:  
+   `https://github.com/OtisPresley/snmp-switch-manager`
+4. Under **Category**, select **Integration**, then click **Add**.
+5. Find **SNMP Switch Manager** in the HACS catalog and click **Download** in the bottom right.
+6. **Restart Home Assistant** to load the custom component files.
+
+---
+
+### Option B: Manual Install
+
+If you do not use HACS, you can install the files directly into your configuration folder:
+
+1. Download the latest release `.zip` file from the **[GitHub Releases page](https://github.com/OtisPresley/snmp-switch-manager/releases)**.
+2. Extract the archive and copy the folder named `custom_components/snmp_switch_manager` into your Home Assistant `/config/custom_components/` directory.
+3. Ensure your directory structure matches:
+   ```text
+   config/
+   └── custom_components/
+       └── snmp_switch_manager/
+           ├── __init__.py
+           ├── const.py
+           ├── manifest.json
+           └── ... (other files)
+   ```
+4. **Restart Home Assistant**.
+
+---
+
+## ⚙️ Initial Connection Flow
+
+Once the integration is installed and Home Assistant is restarted, configure the initial connection to your switch:
+
+1. In Home Assistant, go to **Settings → Devices & Services**.
+2. Click **+ Add Integration** in the bottom right corner.
+3. Search for **SNMP Switch Manager** and select it.
+4. Complete the initial connection form:
+   * **Host/IP**: Enter the reachable IP address or hostname of your switch.
+   * **Port**: Enter the SNMP UDP port (default is `161`).
+   * **SNMP Version**: Choose between `v2c` or `v3`.
+5. Provide the credentials corresponding to your chosen version:
+   * **SNMP v2c**: Input your community string (e.g. `public` for read-only or a custom string for write).
+   * **SNMP v3**: Provide your Username, Security Level, Auth Protocol/Password, and Priv Protocol/Password.
+
+> 📸 **[Screenshot Placeholder]**: *The initial config flow UI in Home Assistant showing the input fields for Host/IP, Port, and the SNMP Version dropdown selector.*
 
 ---
 
 ## 🚀 Next Step
 
-Once installed, the next step is to configure how data is exposed
-inside Home Assistant.
+Now that your switch is connected and the initial setup is complete, you should fine-tune your device settings—such as choosing between Attributes or Sensors mode, setting up bandwidth tracking, and configuring custom renaming rules:
 
-👉 Continue to:
-
-⚙️ **[Integration Configuration](Integration-Configuration)**
-
-This is where you’ll learn about:
-- Attributes Mode vs Sensors Mode
-- Device options
-- Diagnostics behavior
+👉 **[Go to Integration Configuration](Integration-Configuration)**

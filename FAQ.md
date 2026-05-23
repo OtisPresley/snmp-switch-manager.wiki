@@ -1,155 +1,79 @@
-❓ **Frequently Asked Questions (FAQ)**
+# ❓ Frequently Asked Questions (FAQ)
 
-This page answers common questions about **SNMP Switch Manager**
-and the **SNMP Switch Manager Lovelace card**.
-
----
-
-## ❓ Do I need SNMP knowledge to use this?
-
-No.
-
-SNMP Switch Manager is designed so that:
-- Default settings work for most users
-- You do not need MIB files
-- You do not need to know SNMP OIDs
-
-Advanced SNMP knowledge is only required if you choose to add
-**Custom Diagnostic OIDs**.
+This page answers the most common questions about the capabilities, configuration, and security features of **SNMP Switch Manager** and its visual components.
 
 ---
 
-## ❓ Which mode should I use: Attributes or Sensors?
+## ❓ 1. Do I need professional SNMP or MIB knowledge to use this?
 
-**Attributes Mode** is recommended for most users.
-
-Use **Attributes Mode** if:
-- You want fewer entities
-- You use the Lovelace card
-- You want selectable diagnostics
-
-Use **Sensors Mode** if:
-- You rely heavily on automations
-- You want each metric as a standalone entity
-- Entity count is not a concern
-
-You can switch modes later if needed.
+**No.**  
+SNMP Switch Manager is designed so that you **do not** have to deal with complex OID tables or compile MIB files. 
+* Standard switches are automatically identified, and their port grids, link speeds, operational states, and VLAN details are mapped out of the box.
+* Common metrics like CPU, Memory, Temperature, and PoE budgets are resolved using our **dynamic community OID database**.
+* Advanced SNMP knowledge is **only** required if you choose to manually override OIDs for unsupported hardware under the **Feature OID Overrides** menu.
 
 ---
 
-## ❓ Why don’t I see CPU, memory, or fan sensors?
+## ❓ 2. Is SNMP v3 supported?
 
-Many switches do not expose these metrics via SNMP.
-
-This is normal and not an error.
-
-SNMP Switch Manager only displays:
-- What the switch actually reports
-- What is supported by the firmware and vendor MIBs
-
-Missing diagnostics usually indicate a switch limitation.
+**Yes, fully.**  
+SNMP Switch Manager fully supports **SNMP v3** with secure user-based authentication:
+* **Authentication Hash Protocols**: `HMAC-SHA` and `HMAC-MD5`.
+* **Privacy Encryption Protocols**: `CBC-DES`.
+* Secure password handles between 8 and 31 characters.
+* You can switch an existing integration device between SNMP v2c and v3 dynamically in the **Connection & Name** menu. Thanks to our `legacy_device_id` registry stabilization, this upgrade is seamless and will not duplicate or break your Home Assistant device and entity records.
 
 ---
 
-## ❓ Why are some values shown as `Unknown`?
+## ❓ 3. Can Home Assistant control the switch, or is it read-only?
 
-A value may be `Unknown` if:
-- The metric is unsupported
-- The switch reports a non-standard value
-- The port is disconnected
-- The value is temporarily unavailable
-
-`Unknown` does **not** mean the integration is broken.
+**Yes, it can actively control the switch!**  
+Unlike legacy read-only integrations, SNMP Switch Manager supports **active, bidirectional write commands** if your switch’s SNMP user or community string has **Read-Write (RW)** access permissions:
+1. **Administrative State**: Each physical port is exposed as a Home Assistant `switch` entity. Turning the switch **Off** disables the physical port administrative link on your switch. Turning it **On** enables it.
+2. **PoE Toggling**: When per-port PoE power monitoring is enabled, you can toggle the PoE power output of a port. This lets you reboot connected PoE hardware (like hung security cameras or access points) directly from your dashboard.
+3. **Port Descriptions**: Updating an interface description via the `snmp_switch_manager.set_port_description` service writes the new name permanently back to your switch’s `ifAlias` table.
 
 ---
 
-## ❓ Does this integration control the switch?
+## ❓ 4. Which mode should I use: Attributes Mode or Sensors Mode?
 
-No.
+**Attributes Mode** is highly recommended for most users.
 
-SNMP Switch Manager is **read-only**.
-
-It does not:
-- Enable or disable ports
-- Change VLANs
-- Modify switch configuration
-- Send SNMP set commands
-
-It is designed for **monitoring and visibility only**.
+* Use **Attributes Mode** if:
+  * You want to keep your Home Assistant entity count as low and clean as possible.
+  * You are using the custom **SNMP Switch Manager Lovelace Card** (which is optimized to read metrics directly from port attributes).
+  * Real-time metrics are sufficient and you do not need historical database graphs.
+* Use **Sensors Mode** if:
+  * You require standalone Home Assistant `sensor` entities for historical plotting or SQL data logging.
+  * You want to set up automation triggers based on specific thresholds (e.g., turning on an auxiliary cooling fan when switch temperature rises above 50°C).
 
 ---
 
-## ❓ Do I need the Lovelace card to use the integration?
+## ❓ 5. Why are some ports or interfaces missing from my dashboard?
 
-No.
-
-You can:
-- Use the integration alone
-- Access all data via entities and attributes
-- Build your own dashboards
-
-The card is optional, but recommended for visualization.
+To prevent cluttering your dashboard with irrelevant virtual entities, the integration automatically filters out interfaces classified as `virtual` or `unknown` (such as VLAN subnets, loopbacks, management ports, or internal system links).
+* If a physical port is missing, it may have been classified as virtual. You can easily force its inclusion by adding a custom include pattern (e.g. matching `Gi` or `Te`) under **Manage Interfaces → Included Interfaces**.
+* You can also disable built-in vendor-specific exclusion rules under **Manage Interfaces → Built-in Vendor Filters**.
 
 ---
 
-## ❓ Why does PoE data not match the switch UI exactly?
+## ❓ 6. Why don’t I see CPU, Memory, Fan RPM, or PoE budget sensors?
 
-PoE reporting varies by vendor.
-
-Differences may occur because:
-- The switch reports rounded values
-- The UI uses derived values
-- Some metrics update at different intervals
-
-Small discrepancies are expected.
+* **Switch Hardware Limitations**: Many prosumer, smart-managed, or entry-level switches simply do not have internal sensors for these metrics, or they do not expose them via SNMP. If the metrics do not exist, the integration will output `Unknown` or omit them.
+* **Custom Overrides Needed**: If your switch does have these sensors but the integration does not display them, the OID map for your vendor might be missing from our database. You can manually enter your switch’s specific OIDs under **Feature OID Overrides** and submit them directly as a **GitHub Pull Request** from the options UI to contribute support for your device to the community!
 
 ---
 
-## ❓ Can I monitor multiple switches?
+## ❓ 7. What is the "Dynamic OID Database" and how does it update?
 
-Yes.
-
-Each switch:
-- Is added as a separate device
-- Has independent configuration
-- Appears separately in the Lovelace card
-
-There is no hard limit on the number of switches.
+Our integration uses a **dynamic, background-running OID mapping database** to fetch the correct SNMP OID tables for Dell, Cisco, Juniper, MikroTik, Zyxel, and others. 
+* Every **6 hours**, the integration checks our central GitHub repository for database updates.
+* If updates are found, it automatically downloads and applies them to your local device.
+* It then **silently reloads** active integration entries, instantly applying the new OID templates **without requiring a Home Assistant restart!**
 
 ---
 
-## ❓ Is SNMP v3 supported?
+## ❓ 8. Do I need the custom Lovelace Card to use this integration?
 
-Currently, SNMP Switch Manager focuses on **SNMP v2c**.
-
-SNMP v3 support may be considered in the future, but is not required
-for most home and lab environments.
-
----
-
-## ❓ What should I do before opening a GitHub issue?
-
-Before opening an issue:
-
-1. Check **Troubleshooting**
-2. Verify SNMP is enabled and reachable
-3. Confirm the switch supports the metric
-4. Test with `snmpwalk` if possible
-
-When reporting issues, include:
-- Switch model
-- Firmware version
-- What works
-- What does not
-
-Clear details help resolve issues quickly.
-
----
-
-## ✅ Key Takeaways
-
-- Attributes Mode is best for most users
-- Missing diagnostics are usually normal
-- The integration is read-only
-- The Lovelace card is optional
-- SNMP support varies by vendor and model
+**No.**  
+The custom card is optional. All ports and switch health diagnostics are exposed as standard Home Assistant entities and attributes. You can build your own customized dashboards, use standard grid cards, or integrate metrics into any dashboard of your choice. However, the custom card is recommended as it mirrors a physical switch port layout and provides built-in action overlays.

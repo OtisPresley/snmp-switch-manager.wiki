@@ -1,219 +1,100 @@
-This page explains the **switch-level diagnostics** exposed by
-SNMP Switch Manager and how they appear in Home Assistant
-and the Lovelace card.
+# 🌡️ Diagnostics & Hardware Health Metrics
 
-Diagnostics provide insight into **switch health**, not individual ports.
-
-> 🚀 **New to SNMP Switch Manager?**  
-> If you haven’t already, start with 📦 **[Installation](Installation)** and  
-> ⚙️ **[Integration Configuration](Integration-Configuration)** to ensure
-> everything is set up correctly.
+This page covers the switch-level hardware diagnostics and Power over Ethernet (PoE) metrics collected by **SNMP Switch Manager**, explaining how they are exposed in Home Assistant and visualised in your dashboard.
 
 ---
 
-## 🧭 Overview
+## 🌡️ Environmental Health Diagnostics
 
-Diagnostics are collected at the **device (switch) level** and include:
+Environmental diagnostics report the physical operating state and health of your switch chassis.
 
-- 🌡️ Environmental health (temperature, fans)
-- 🧠 System utilization (CPU, memory)
-- ⚡ Power over Ethernet (PoE) budgets
-- 🧬 Vendor-specific metrics
+Depending on your switch model and vendor-specific SNMP support, available metrics may include:
 
-Diagnostics can be exposed in **two ways**:
-- As **attributes** on a small number of entities
-- As **individual sensor entities**
+* **Temperature (°C)**: Core or chassis ambient temperature readings.
+* **Temperature Status**: Standard states (e.g. `OK`, `Warning`, `Critical`) mapped from vendor tables.
+* **CPU Utilization (%)**: Overall processor load.
+* **Memory Utilization**: Memory Used, Memory Available, or Percentage Used, dynamically calculated based on MIB storage definitions.
+* **Fan Speeds (RPM)**: Live rotation speeds of internal cooling fans.
+* **PSU Status**: Operational states of redundant or primary Power Supply Units (e.g. `Normal`, `Failed`, `Disconnected`).
+* **PSU Label**: Identifiers for multiple power supplies (e.g. `PSU 1`, `PSU 2`).
+* **Total Power Draw (W)**: Real-time active power draw of the switch chassis itself.
 
-This behavior is controlled by **Attributes Mode vs Sensors Mode**.
-
----
-
-## 🌡️ Environment Diagnostics
-
-Environment diagnostics report the **health and operating state**
-of the switch hardware.
-
-### Available Metrics
-
-Depending on the switch model, available metrics may include:
-
-- Temperature (°C)
-- Temperature Status (OK / Warning / Critical)
-- CPU Utilization (%)
-- Memory Used
-- Memory Available
-- Fan Speed (RPM)
-
-> 💡 Not all switches expose all metrics.  
-> Only values supported by your switch will appear.
-
-<img width="560" height="811" alt="image" src="https://github.com/user-attachments/assets/d01b0d28-04fe-4dad-bec9-8b0c9d5c5161" />
+> [!NOTE]  
+> **Chassis Capabilities vary**  
+> Because different manufacturers expose hardware data via different MIB tables, the integration will only generate entities or attributes for metrics that your switch physically reports. If a metric is missing, it means your switch does not expose it via SNMP.
 
 ---
 
-## 🧠 Environment Diagnostics in Attributes Mode
+### Environment Metrics: Attributes vs. Sensors Mode
 
-In **Attributes Mode**:
+* **Attributes Mode (Environment Entity)**:
+  * A single entity is created representing your switch environment (e.g. `sensor.switch_environment`).
+  * All metrics (such as `temperature`, `cpu_utilization`, `fan_rpm`, `psu_status`) appear as **attributes** on this single parent entity.
+  * Highly performant, extremely clean, and ideal for the Lovelace diagnostics panel.
+* **Sensors Mode**:
+  * Home Assistant generates **standalone sensor entities** for every supported metric (e.g. `sensor.switch_cpu_utilization`, `sensor.switch_temperature`).
+  * Ideal if you want to record long-term history graphs, set up database records, or trigger automations when a value exceeds a threshold.
 
-- A single **Environment** entity is created
-- Each metric is exposed as an **attribute**
-- No unnecessary entities are created
-
-Example attributes:
-- `temperature`
-- `temperature_status`
-- `cpu_utilization`
-- `memory_used`
-
-This mode is **recommended** for most users.
-
-<img width="560" height="341" alt="image" src="https://github.com/user-attachments/assets/7d19ffc0-c060-47a9-979b-62e721b57506" />
-
----
-
-## 📊 Environment Diagnostics in Sensors Mode
-
-In **Sensors Mode**:
-
-- Each metric becomes its own Home Assistant sensor
-- Sensors can be used directly in automations
-- Entity count is higher
-
-Typical sensors:
-- `sensor.switch_temperature`
-- `sensor.switch_cpu_utilization`
-- `sensor.switch_memory_available`
-
-<img width="2" height="5" alt="image" src="https://github.com/user-attachments/assets/1bb384c6-9f8f-4def-87e4-931ea495c7ad" />
+> 📸 **[Screenshot Placeholder]**: *Home Assistant States developer tool showing the `sensor.switch_environment` entity with its rich list of operational attributes (temperature, CPU, fan speeds, PSU health).*
 
 ---
 
 ## ⚡ Power over Ethernet (PoE) Diagnostics
 
-PoE diagnostics report **overall switch power usage**, not per-port power.
+PoE diagnostics provide detailed metrics about the switch's power delivery capabilities.
 
-### Available Metrics
+### Switch-Level PoE Budgets
+* **Total Budget (W)**: The absolute maximum power the switch’s power supply can deliver to connected PoE devices.
+* **Used Budget (W)**: The cumulative wattage currently drawn by active PoE devices.
+* **Remaining Budget (W)**: The remaining capacity (Total - Used) available for additional PoE loads.
 
-- Used Power Budget (W)
-- Remaining Power Budget (W)
-- Total Power Budget (W)
-
-PoE diagnostics are only created if:
-- The switch supports PoE
-- PoE diagnostics are enabled in Device Options
-
-<img width="547" height="634" alt="image" src="https://github.com/user-attachments/assets/6428e090-9fd1-403c-852e-ff23de3d73d0" />
+### Per-Port PoE Metrics
+* **Port PoE Draw (W)**: The individual wattage consumed by a device connected to a specific physical port (e.g. an IP camera drawing `6.4W` on port 5).
+* *Note: Generated as individual port sensors when running in Sensors Mode with per-port PoE enabled.*
 
 ---
 
-## 🧠 PoE Diagnostics in Attributes Mode
+### PoE Metrics: Attributes vs. Sensors Mode
 
-In Attributes Mode:
-- A single **PoE** diagnostics entity is created
-- Metrics appear as attributes
-- Ideal for display in the Lovelace card
+* **Attributes Mode (PoE Entity)**:
+  * A single entity represents switch-level PoE status (e.g., `sensor.switch_poe`).
+  * Metrics appear as attributes on this entity (`used_budget_w`, `remaining_budget_w`, `total_budget_w`).
+* **Sensors Mode**:
+  * Generates standalone sensors for each budget metric.
+  * If **Create per-port PoE Power sensors** is active in options, the integration will scan your switch and automatically generate a dedicated wattage sensor for each PoE-capable port (e.g. `sensor.switch_port_gi1_0_5_poe_power`). Non-PoE ports will not generate empty entities.
 
-Example attributes:
-- `used_budget_w`
-- `remaining_budget_w`
-- `total_budget_w`
-
----
-
-## 📊 PoE Diagnostics in Sensors Mode
-
-In Sensors Mode:
-- Each PoE metric becomes its own sensor
-- Useful for automations and long-term statistics
-
-Example sensors:
-- `sensor.switch_poe_used_budget`
-- `sensor.switch_poe_remaining_budget`
+> 📸 **[Screenshot Placeholder]**: *Home Assistant States developer tool showing a specific port PoE power entity (e.g. `sensor.switch_port_gi1_0_5_poe_power`) displaying live power draw in watts.*
 
 ---
 
-## 🎛️ Diagnostics Panel (Lovelace Card)
+## 🔄 The Dynamic OID Database (Auto-Updates)
 
-The **Diagnostics Panel** displays selected diagnostics
-directly on the SNMP Switch Manager card.
+To prevent users from having to deal with complex OID tables and MIB compilation, SNMP Switch Manager utilizes a **dynamic community-driven OID database** consisting of 12 distinct JSON files:
+- `cpu.json`, `memory.json`, `fans.json`, `psu.json`, `temperature.json`, `poe.json`, `power.json`, `device_info.json`, `vendors.json`, `interface_filters.json`, `interface_classification.json`, and `rename_rules.json`.
 
-It is designed to:
-- Show **high-signal information**
-- Avoid clutter
-- Display only values that exist
-
-<img width="345" height="358" alt="image" src="https://github.com/user-attachments/assets/f225efb7-b089-4417-b1c7-ce2a5bce7e79" />
-
----
-
-## ⭐ Default Diagnostics (Conservative by Design)
-
-By default, the card displays:
-
-### Environment
-- Temperature (°C)
-- Temperature Status
-
-### PoE
-- Used Budget (W)
-- Remaining Budget (W)
-
-This ensures:
-- Immediate value
-- No empty rows
-- No unsupported metrics
+### How the updater works:
+1. Every **6 hours** (or 10 seconds after Home Assistant starts), a background service connects to the official GitHub repository and checks if any updated database files are available.
+2. If changes are detected, the integration automatically downloads the updated JSON files and saves them locally.
+3. It then **silently reloads** all active switch config entries in Home Assistant to apply the new OID templates instantly.
+4. **No Home Assistant restarts are required!** If a new template is added for your switch vendor, it will activate automatically.
 
 ---
 
-## 🎯 Selecting Diagnostics (Attributes Mode)
+## 🎛️ Lovelace Diagnostics Panel
 
-When using Attributes Mode:
+The **SNMP Switch Manager Lovelace Card** includes a dedicated collapsible **Diagnostics Panel** that mirrors these health metrics on your dashboard:
 
-1. Enable **Show Diagnostics** in the card
-2. Add a diagnostic entry
-3. Select the entity (Environment or PoE)
-4. Choose the attribute to display
+* It is designed to display **high-signal, real-time status** without cluttering your main grid.
+* It automatically adapts to show only the diagnostics that your switch reports (e.g. if your switch does not support fan RPM, that row will not be shown).
+* By default, it displays ambient Temperature, Temperature Status, Used PoE Budget, and Remaining PoE Budget.
+* In **Attributes Mode**, you can customize exactly which attributes from the Environment and PoE parent entities appear on the card by selecting them in the card editor.
 
-This allows **precise control** over what appears on the card.
-
-<img width="739" height="421" alt="image" src="https://github.com/user-attachments/assets/7dc23803-0572-469e-966f-f7b6afa59ec1" />
-
----
-
-## 🧬 Custom Diagnostic OIDs (Advanced)
-
-Advanced users may define **custom SNMP OIDs** to expose
-additional diagnostics.
-
-Use cases include:
-- Vendor-specific sensors
-- Chassis health metrics
-- Custom enterprise MIB values
-
-Custom diagnostics:
-- Appear alongside built-in diagnostics
-- Can be used in the Diagnostics Panel
-- Respect Attributes vs Sensors mode
-
-<img width="592" height="766" alt="image" src="https://github.com/user-attachments/assets/ae7decc4-fedf-4a1e-9771-d6c1570efaee" />
-
----
-
-## 🧠 Key Takeaways
-
-- Diagnostics are **switch-level**, not per-port
-- Attributes Mode is recommended for most users
-- Sensors Mode is best for automation-heavy setups
-- The Diagnostics Panel shows **only what exists**
-- Defaults are intentionally conservative
+> 📸 **[Screenshot Placeholder]**: *Close-up of the Lovelace Card’s Diagnostics Panel displaying a sleek, dark-mode environmental grid showing 34°C (Normal), CPU at 12%, and PoE budget bars.*
 
 ---
 
 ## 🚀 Next Step
 
-Now that diagnostics are understood, explore how
-they are presented visually.
+Check the compatibility matrix to see verified hardware models, or proceed to the troubleshooting guide to resolve connection issues:
 
-👉 Continue to:
-
-🎛️ **[Lovelace Card](Lovelace-Card)**
+👉 **[Go to Supported Switch Matrix](Supported-Switches)**

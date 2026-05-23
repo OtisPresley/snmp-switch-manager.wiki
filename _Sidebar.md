@@ -13,6 +13,9 @@
 ## 🎛️ Lovelace Card
 - 🖧 [Lovelace Card](Lovelace-Card)
 
+## 👥 Community
+- 🚀 [Community Submissions](Community-Submissions)
+
 ## 🛠️ Help
 - ❓ [Troubleshooting](Troubleshooting)
 - 📖 [FAQ](FAQ)
