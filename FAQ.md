@@ -29,9 +29,11 @@ SNMP Switch Manager fully supports **SNMP v3** with secure user-based authentica
 
 **Yes, it can actively control the switch!**  
 Unlike legacy read-only integrations, SNMP Switch Manager supports **active, bidirectional write commands** if your switch’s SNMP user or community string has **Read-Write (RW)** access permissions:
-1. **Administrative State**: Each physical port is exposed as a Home Assistant `switch` entity. Turning the switch **Off** disables the physical port administrative link on your switch. Turning it **On** enables it.
-2. **PoE Toggling**: When per-port PoE power monitoring is enabled, you can toggle the PoE power output of a port. This lets you reboot connected PoE hardware (like hung security cameras or access points) directly from your dashboard.
-3. **Port Descriptions**: Updating an interface description via the `snmp_switch_manager.set_port_description` service writes the new name permanently back to your switch’s `ifAlias` table.
+1. **Administrative Port State (Up/Down)**: Each physical port is exposed as a Home Assistant `switch` entity. Toggling it Up/Down uses the standard `set_port_admin_status` service or the entity toggle.
+2. **PoE Toggling**: Toggling PoE power output (Auto/Off) of a port via the `set_poe_port_admin` service or native PoE entity. This lets you reboot connected PoE hardware (like hung security cameras or access points) directly from your dashboard.
+3. **PoE Power Priority**: Controlling PoE priority (Critical/High/Low) via the `set_poe_port_priority` service or select entities.
+4. **Port Descriptions**: Updating an interface description via the `set_port_description` service to write the new alias permanently back to the switch's `ifAlias` table.
+5. **System Metadata**: Dynamically modifying the switch's system name (`sysName`), system contact (`sysContact`), and system location (`sysLocation`) via `set_system_name`, `set_system_contact`, and `set_system_location` services.
 
 ---
 

@@ -97,6 +97,17 @@ If one or more physical ports do not show up as entities or tiles on the Lovelac
 
 ---
 
+## 🖧 7. Device Offline or Unreachable (Unavailable Entities / Offline Notifications)
+
+If your switch becomes unreachable due to network issues, power failure, or bad credentials:
+
+* **Initial Setup Failure**: If the switch is unreachable during Home Assistant startup, the integration will fail to load and display a `"Setup failed: will retry"` status. Home Assistant automatically retries setup in the background. Once the network connection is restored, the integration will load fully.
+* **Entities Show as Unavailable**: If the switch goes offline at runtime, all its switch ports and sensor entities will transition to `"Unavailable"` (grayed out) to prevent stale dashboard readings. They will automatically restore when the device is reachable again.
+* **Unreachable Persistent Notifications**: The integration automatically creates a persistent notification in your Home Assistant notification drawer with a detailed error description and a "Switch Offline" graphic. This is self-healing: once the connection is restored, the notification is automatically dismissed.
+* **Reauthentication Required**: If you modify the SNMP credentials (e.g. SNMPv3 user password or v2c community string) on the switch, the integration will detect this as an authentication error and trigger a reauth flow. A notification banner will appear on the integration page saying "Reauthentication required", allowing you to update credentials without deleting the device configuration.
+
+---
+
 ## 🆘 Still Having Issues?
 
 If your problem persists:

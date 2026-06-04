@@ -17,6 +17,7 @@ This wiki is your complete reference manual for:
 SNMP Switch Manager enables you to **monitor, manage, and diagnose** your managed network switch hardware directly from Home Assistant:
 
 * 🎚️ **Active Port Administration**: Native `switch` entities for physical ports allow you to administratively turn switch ports **On** (Up) or **Off** (Down).
+* 🔌 **Graceful Offline Handling**: Displays a clear "Setup failed: will retry" status if unreachable at startup, marks entities as `Unavailable` at runtime, and automatically issues self-healing persistent notifications with custom offline imagery to simplify troubleshooting.
 * ⚡ **Interactive PoE Controls**: Real-time per-port Power over Ethernet (PoE) monitoring and active toggling to reboot hung IP devices or disable power output on specific ports.
 * 📶 **Advanced Bandwidth Tracking**: High-accuracy bandwidth sensors (RX/TX bits per second and cumulative RX/TX byte counters) with user-defined inclusion/exclusion filters.
 * 🌡️ **Chassis Health Metrics**: Consolidated environmental metrics including temperature sensors, fan speeds, CPU utilization, memory allocation, and power supply unit (PSU) status.
