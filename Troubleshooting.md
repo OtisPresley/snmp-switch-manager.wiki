@@ -55,8 +55,6 @@ If you are trying to submit a custom OID override, virtual token, or vendor filt
     `Failed to fork repo: HTTP 403 / 401`
   * Ensure the GitHub account you log into has standard permissions to create public forks and Pull Requests.
 
-> 📸 **[Screenshot Placeholder]**: *Home Assistant logs window showing a PySNMP timeout stack trace or a GitHub API authorization error, with highlighting on key error codes.*
-
 ---
 
 ## 📶 4. High CPU / Network Load and Bandwidth Bloat
