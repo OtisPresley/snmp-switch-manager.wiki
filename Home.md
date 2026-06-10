@@ -8,7 +8,7 @@ This wiki is your complete reference manual for:
 
 ---
 
-> 📸 **[Screenshot Placeholder]**: *Interactive Lovelace Card showing physical port grids, active port admin switches, color-coded link speeds, PoE metrics, and a diagnostic panel.*
+<img alt="image" src="https://github.com/user-attachments/assets/31eb2dec-28b0-414b-843f-8e4a00c53d89" />
 
 ---
 
