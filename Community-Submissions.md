@@ -34,7 +34,7 @@ If any of these attestations are unchecked, the contribution flow will block sub
 
 ---
 
-> 📸 **[Screenshot Placeholder]**: *The GitHub Attestation form inside Home Assistant, highlighting the three required checkboxes for verification, sharing, and generic use.*
+<img alt="image" src="https://github.com/user-attachments/assets/dc05e7f2-d747-4a47-84da-92d315e97a28" />
 
 ---
 
@@ -103,4 +103,4 @@ To submit a PR, the integration uses the secure **GitHub Device Flow** protocol.
 2. **Minimal Permissions**: The requested authentication scope is strictly limited to `public_repo` (which only allows the integration to create a temporary fork of the public database and submit a Pull Request to our master repo).
 3. **No Local Credentials Stored**: The authorization token is used in memory to commit the JSON changes and is cleared immediately after the Pull Request is created.
 
-> 📸 **[Screenshot Placeholder]**: *The GitHub verification screen showing where the 8-digit device code is entered to grant the integration permission to create the automated PR.*
+<img alt="image" src="https://github.com/user-attachments/assets/c92278e8-334f-47cf-8f56-059ca4991f36" />
