@@ -20,7 +20,7 @@ This will present the **Main Options Menu**, which is split into 5 top-level sub
 - `Environmental Sensors`
 - `Feature OID Overrides`
 
-> 📸 **[Screenshot Placeholder]**: *The top-level Device Options menu in Home Assistant showing the five sub-menu selection buttons.*
+<img alt="image" src="https://github.com/user-attachments/assets/ae84a5a1-0704-4b25-83ee-2d7eec8e6509" />
 
 ---
 
@@ -116,7 +116,7 @@ If you identify a generic virtual interface prefix or a vendor filter rule that 
 * > [!IMPORTANT]  
   > **Submit Generic Data Only**: Before using this menu, please read our **[Community Submissions Guide](Community-Submissions)** to review our strict guidelines and ensure your submission is generic and beneficial for everyone, rather than a personal layout preference.
 
-> 📸 **[Screenshot Placeholder]**: *The 'Manage Interfaces' menu in Home Assistant, displaying buttons for Included Interfaces, Excluded Interfaces, Interface Name Rules, and Built-in Vendor Filters.*
+<img alt="image" src="https://github.com/user-attachments/assets/a25e3c27-925e-4b45-bc28-84c49ecfdc7b" />
 
 ---
 
@@ -181,7 +181,7 @@ If you select **Yes**, the integration initializes the secure **GitHub Device OA
 > **Check the Guidelines First**  
 > Before finalizing your Pull Request, you **must** read the **[Community Submissions Guide](Community-Submissions)**. Frivolous, incorrect, or heavily customized local OID configurations submitted as PRs can break health indicators for other community members. Ensure you have fully tested and verified the numerical data on actual hardware.
 
-> 📸 **[Screenshot Placeholder]**: *The GitHub PR submission flow UI inside Home Assistant, displaying the 8-character device code and the verification link to authorize the repository fork.*
+<img alt="image" src="https://github.com/user-attachments/assets/a0163ef2-e81c-481f-9242-03e80ebfe677" />
 
 ---
 
