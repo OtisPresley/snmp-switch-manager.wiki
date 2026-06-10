@@ -35,7 +35,7 @@ Depending on your switch model and vendor-specific SNMP support, available metri
   * Home Assistant generates **standalone sensor entities** for every supported metric (e.g. `sensor.switch_cpu_utilization`, `sensor.switch_temperature`).
   * Ideal if you want to record long-term history graphs, set up database records, or trigger automations when a value exceeds a threshold.
 
-> 📸 **[Screenshot Placeholder]**: *Home Assistant States developer tool showing the `sensor.switch_environment` entity with its rich list of operational attributes (temperature, CPU, fan speeds, PSU health).*
+<img alt="image" src="https://github.com/user-attachments/assets/fd23e14d-2ae2-4e91-9296-f27117ccb178" />
 
 ---
 
@@ -63,7 +63,7 @@ PoE diagnostics provide detailed metrics about the switch's power delivery capab
   * Generates standalone sensors for each budget metric.
   * If **Create per-port PoE Power sensors** is active in options, the integration will scan your switch and automatically generate a dedicated wattage sensor for each PoE-capable port (e.g. `sensor.switch_port_gi1_0_5_poe_power`). Non-PoE ports will not generate empty entities.
 
-> 📸 **[Screenshot Placeholder]**: *Home Assistant States developer tool showing a specific port PoE power entity (e.g. `sensor.switch_port_gi1_0_5_poe_power`) displaying live power draw in watts.*
+<img alt="image" src="https://github.com/user-attachments/assets/b545b0c2-f1b0-4185-b58c-b1ccc8e9a8bc" />
 
 ---
 
@@ -89,7 +89,7 @@ The **SNMP Switch Manager Lovelace Card** includes a dedicated collapsible **Dia
 * By default, it displays ambient Temperature, Temperature Status, Used PoE Budget, and Remaining PoE Budget.
 * In **Attributes Mode**, you can customize exactly which attributes from the Environment and PoE parent entities appear on the card by selecting them in the card editor.
 
-> 📸 **[Screenshot Placeholder]**: *Close-up of the Lovelace Card’s Diagnostics Panel displaying a sleek, dark-mode environmental grid showing 34°C (Normal), CPU at 12%, and PoE budget bars.*
+<img alt="image" src="https://github.com/user-attachments/assets/751bef42-0920-4506-af70-4f6fe6bc7601" />
 
 ---
 
