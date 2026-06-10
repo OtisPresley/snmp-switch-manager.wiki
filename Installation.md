@@ -40,7 +40,7 @@ Configure the access permissions of your SNMP community or v3 user according to 
 
 ---
 
-> 📸 **[Screenshot Placeholder]**: *Example of a managed switch interface (e.g. Cisco SG or Ubiquiti EdgeSwitch) showing the SNMP v3 user configuration screen, highlighting where username, Auth protocol (SHA/MD5), and Priv protocol (DES) are entered.*
+<img alt="image" src="https://github.com/user-attachments/assets/9b5ba0af-82e3-4835-afd5-7cebf0f7eeed" />
 
 ---
 
@@ -95,7 +95,7 @@ Once the integration is installed and Home Assistant is restarted, configure the
    * **SNMP v2c**: Input your community string (e.g. `public` for read-only or a custom string for write).
    * **SNMP v3**: Provide your Username, Security Level, Auth Protocol/Password, and Priv Protocol/Password.
 
-> 📸 **[Screenshot Placeholder]**: *The initial config flow UI in Home Assistant showing the input fields for Host/IP, Port, and the SNMP Version dropdown selector.*
+<img alt="image" src="https://github.com/user-attachments/assets/34f77075-7a01-462f-b595-862b61c4c756" />
 
 ---
 
