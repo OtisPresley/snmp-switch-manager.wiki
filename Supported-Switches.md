@@ -64,7 +64,7 @@ Switch hardware diagnostics are highly vendor-specific.
 
 ---
 
-> 📸 **[Screenshot Placeholder]**: *The 'Feature OID Overrides' submenu inside Home Assistant, showing where user-defined OIDs, scaling factors, and custom units (like °C or %) are entered.*
+<img alt="image" src="https://github.com/user-attachments/assets/b90f8724-c0cb-41ba-9627-0b61c2f620b0" />
 
 ---
 
