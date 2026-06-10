@@ -1,735 +1,319 @@
 🎛️ **SNMP Switch Manager Lovelace Card**
 
-The SNMP Switch Manager Lovelace card provides a **visual, switch-like
-representation** of your network switch inside Home Assistant.
-
-It is designed to surface **port status, speed, and diagnostics**
-at a glance, without requiring dozens of entities.
-
-> 🚀 **New to SNMP Switch Manager?**  
-> If you haven’t already, start with 📦 **[Installation](Installation)** and  
-> ⚙️ **[Integration Configuration](Integration-Configuration)** to ensure
-> everything is set up correctly.
+The SNMP Switch Manager Lovelace card provides a **visual, interactive representation** of your network switch inside Home Assistant. It surfaces port status, negotiated speeds, live power controls, bandwidth traffic graphs, and hardware diagnostics at a glance.
 
 ---
 
 ## 🧭 Overview
 
-The card renders your switch as a **physical port layout**, similar to
-what you would see in a switch management interface.
+<!-- IMAGE PLACEHOLDER: [A comprehensive view of the SNMP Switch Manager card in Panel View on a Home Assistant dashboard, displaying a switch faceplate layout with status indicators, labels, and diagnostics panel below it] -->
 
-It supports:
-- Port status and speed visualization
-- Uplink grouping
-- Optional diagnostics panel
-- Advanced layout customization
-
-The card works best when paired with **Attributes Mode**, but can also
-be used with Sensors Mode.
-
-<img width="1154" height="361" alt="image" src="https://github.com/user-attachments/assets/99446822-bd6e-4415-9b5d-fe889c1cb3a0" />
-
-### IP Address Display on Ports
-
-If an interface appears to be a physical port but shows a management or VLAN IP,
-enable:
-
-**Device Options → Interface Management → Hide IP field on Physical Interfaces**
-
-This prevents IP addresses from appearing on physical port tiles while still
-showing them on logical interfaces.
+The card displays your switch as a visual port layout (matching the physical switch faceplate) or as a phone-friendly status list. It provides deep integration with SNMP attributes and entities, allowing you to toggle port power, view historical throughput, and inspect temperature or PoE limits.
 
 ---
 
-## 📦 Installation
+## 📦 Installation & Setup
 
-The Lovelace card is installed separately from the integration.
-
+### HACS (Recommended)
 [![Open your Home Assistant instance and show the repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=OtisPresley&repository=snmp-switch-manager-card)
 
 🚫 **No manual resource configuration is required.**
+This card includes its editor automatically, so you do **not** need to add any additional JavaScript resources under **Settings → Dashboards → Resources**.
 
-This card includes its editor automatically, so you do **not** need to add any additional JavaScript resources under  
-**Settings → Dashboards → Resources**.
+After installation, restart Home Assistant. The card will then be available as: **Custom: SNMP Switch Manager Card**.
 
-After installation, restart Home Assistant. The card will then be available as:
+### Manual Installation
+1. Download `snmp-switch-manager-card.js` and save it to `/config/www/community/snmp-switch-manager-card/`.
+2. Add a resource under **Settings → Dashboards → Resources**:
+   - **URL**: `/local/community/snmp-switch-manager-card/snmp-switch-manager-card.js`
+   - **Type**: `module`
 
-**Custom: SNMP Switch Manager Card**
+---
 
 ## ➕ Adding the Card
 
-To add the card to a dashboard:
+1. Open a Lovelace dashboard.
+2. Click **Edit dashboard** (top-right menu).
+3. Click **Add card** and search for **SNMP Switch Manager**.
+4. Select the card. By default, it will auto-discover switch devices available in your Home Assistant registry.
 
-1. Open a Lovelace dashboard
-2. Click **Edit dashboard**
-3. Add a **Manual** card
-4. Select **SNMP Switch Manager**
-
-<img width="505" height="263" alt="image" src="https://github.com/user-attachments/assets/e101b512-22a3-43a1-99d8-bf021ad1cf08" />
-
-No YAML is required for basic usage.
+<!-- IMAGE PLACEHOLDER: [Adding a custom card in the Home Assistant card picker, showing the 'Custom: SNMP Switch Manager Card' preview and configuration button] -->
 
 ---
 
-## 🖧 Port Display
+## 🖥️ View Modes (Panel vs. List)
 
-Ports are rendered as individual elements representing physical
-interfaces on the switch.
+The card supports two visual layouts to accommodate different screen sizes and user preferences.
 
-Each port can display:
-- Link state
-- Speed
-- Admin / operational status
-- Custom labels
+### 1. Panel View
 
-Ports update automatically as SNMP data changes.
+#### 🔍 What it is
+A graphic panel that renders ports as interactive grids or custom layouts mapped directly over a background image of the network switch's front panel.
 
----
+#### 💡 When to use it
+- On tablet dashboards, desktop screens, or wall mounts.
+- When you want a visual, high-fidelity mapping that reflects the physical switch's port layout and LED locations.
 
-## 🏷️ Port Labels
+#### 👁️ When you should see it
+- When `view` is set to `panel` (the default mode).
+- Enabled on cards where a visual matrix of ports is desired.
 
-Port labels provide flexible identification of interfaces in both Panel and List views.
-
-### Numeric Labels
-
-When **Labels: numbers only** is enabled, numeric labels can now be sourced from:
-
-- **Index** (default)
-- **Port name**
-
-Use the **Numbers from** selector to choose the source.
-
-#### Port Name Number Extraction
-
-When **Port name** is selected, the card extracts the **right-most numeric portion** of the interface name.
-
-Examples:
-
-- `Te1/0/1` → `1`
-- `Gi1/0/12` → `12`
-- `GigabitEthernet 3` → `3`
-
-This works across vendor naming conventions and multi-gig interfaces.
-
-### Label Outline
-
-The **Outline port labels** option adds a subtle black outline to labels for improved contrast.
-
-- Applies to **all label types**
-- Useful for bright or detailed background images
-- Available whenever port labels are enabled
+#### ⚙️ How to use it
+1. In the Card Editor, set **View Mode** to **Panel**.
+2. Customize the grid layout (e.g., **Ports Per Row**, **Port Size**, and **Gaps**).
+3. Optionally, add a **Background Image URL** to place the ports over a real switch faceplate.
 
 ---
 
-## 📋 Port Information Popup
+### 2. List View
 
-The port information popup provides a consolidated view of interface details.
+#### 🔍 What it is
+A compact, text-based list layout displaying switch ports as structured list items/tiles showing port status, names, and speeds.
 
-### Attributes vs Sensors Mode
+#### 💡 When to use it
+- On mobile devices, phone screens, or sidebar cards.
+- When physical layout mapping is not needed and you want a clean, scrolling list of active interfaces.
 
-As of **v0.4.0**, the popup displays interface information consistently in both:
+#### 👁️ When you should see it
+- When `view` is set to `list`.
+- Hidden features that only pertain to visual coordinates (like the Layout Editor, port scaling, and background images) will be hidden automatically.
 
-- **Attributes mode**
-- **Sensors mode**
-
-All available interface data is shown when present, ensuring parity between modes.
+#### ⚙️ How to use it
+1. In the Card Editor, set **View Mode** to **List**.
+2. You can configure which ports to hide and whether to display the Diagnostics or Virtual Interfaces panels below.
 
 ---
 
 ## 🎨 Port Coloring Modes
 
-The card supports **two coloring modes**.
+Port status indicators change colors dynamically depending on the selected display mode.
 
-### Status-Based Coloring
+### 1. Status-Based Coloring
 
-Ports are colored based on operational state and are customizable in the card configuration.
+#### 🔍 What it is
+A coloring mode where each port represents the administrative and operational link state of the switch interface.
 
-<img width="318" height="96" alt="image" src="https://github.com/user-attachments/assets/1ec6b958-7023-448d-963f-27e9dbe3c5bd" />
+#### 💡 When to use it
+- To quickly verify if a link is up, down, disconnected, or manually disabled (Admin Down).
+- This is the standard, most common monitoring configuration.
 
-#### Default colors:
-- 🟩 **Green** — Admin: Up · Oper: Up  
-- 🟥 **Red** — Admin: Up · Oper: Down  
-- 🟧 **Orange** — Admin: Down · Oper: Down  
-- ⬜ **Gray** — Admin: Up · Oper: Not Present  
+#### 👁️ When you should see it
+- When `color_mode` is set to `state`.
+- Supported by default for all ports.
 
----
+#### ⚙️ How to use it
+1. In the Card Editor, set **Color Mode** to **State**.
+2. The default color scheme is:
+   - 🟩 **Green**: Admin Up · Oper Up (Normal active link)
+   - 🟥 **Red**: Admin Up · Oper Down (Link fault / disconnected cable)
+   - 🟧 **Orange**: Admin Down · Oper Down (Port manually disabled)
+   - ⬜ **Gray**: Admin Up · Oper Not Present (SFP module missing)
+3. Custom colors can be overridden in the configuration under `state_colors`.
 
-### Speed-Based Coloring
-
-Ports are colored based on negotiated link speed but are customizable in the card configuration.
-- A new **Show all supported speeds** option displays all known speed tiers,
-  even if they are not currently detected on the device
-- The **Admin Down** color is always available
-- The **Disconnected** color is always available
-
-<img width="318" height="96" alt="image" src="https://github.com/user-attachments/assets/c06c78bb-5b1f-4c28-9319-478527b70963" />
-
-You can switch modes at any time without reloading the card.
-
-#### Default colors:
-
-- <img src="https://singlecolorimage.com/get/9ca3af/18x18" width="18" height="18" style="vertical-align:middle" /> **Gray** — 10 Mbps
-- <img src="https://singlecolorimage.com/get/f59e0b/18x18" width="18" height="18" style="vertical-align:middle" /> **Orange** — 100 Mbps
-- <img src="https://singlecolorimage.com/get/22c55e/18x18" width="18" height="18" style="vertical-align:middle" /> **Green** — 1 Gbps
-- <img src="https://singlecolorimage.com/get/14b8a6/18x18" width="18" height="18" style="vertical-align:middle" /> **Teal** — 2.5 Gbps
-- <img src="https://singlecolorimage.com/get/0ea5e9/18x18" width="18" height="18" style="vertical-align:middle" /> **Cyan** — 5 Gbps
-- <img src="https://singlecolorimage.com/get/3b82f6/18x18" width="18" height="18" style="vertical-align:middle" /> **Blue** — 10 Gbps
-- <img src="https://singlecolorimage.com/get/6366f1/18x18" width="18" height="18" style="vertical-align:middle" /> **Indigo** — 20 Gbps
-- <img src="https://singlecolorimage.com/get/8b5cf6/18x18" width="18" height="18" style="vertical-align:middle" /> **Violet** — 25 Gbps
-- <img src="https://singlecolorimage.com/get/a855f7/18x18" width="18" height="18" style="vertical-align:middle" /> **Purple** — 40 Gbps
-- <img src="https://singlecolorimage.com/get/d946ef/18x18" width="18" height="18" style="vertical-align:middle" /> **Fuchsia** — 50 Gbps
-- <img src="https://singlecolorimage.com/get/ec4899/18x18" width="18" height="18" style="vertical-align:middle" /> **Pink** — 100 Gbps
-- <img src="https://singlecolorimage.com/get/ef4444/18x18" width="18" height="18" style="vertical-align:middle" /> **Red** — Disconnected
-
-> ℹ️ Speed values are automatically parsed from SNMP attributes and normalized.
-> The card supports both numeric (e.g. `2500`, `100000`) and textual
-> representations (e.g. `2.5G`, `25Gbps`, `100G`).
+<!-- IMAGE PLACEHOLDER: [Close-up of status-based port colors showing a row of green active ports, red disconnected ports, and orange disabled ports] -->
 
 ---
 
-## 🔌 Uplink Ports
+### 2. Speed-Based Coloring
 
-Uplink ports can be:
-- Identified automatically
-- Displayed separately
-- Styled independently
+#### 🔍 What it is
+A coloring mode where each port block is color-coded according to the negotiated link speed of the interface.
 
-This helps distinguish backbone links from access ports.
+#### 💡 When to use it
+- To spot speed mismatches (e.g., a port that should negotiate at 1 Gbps but is running at 100 Mbps due to a bad cable).
+- To map high-speed backbones and multi-gig uplink ports at a glance.
 
-<img width="318" height="96" alt="image" src="https://github.com/user-attachments/assets/5a5faa16-f1d5-4f97-b724-39b591c13633" />
+#### 👁️ When you should see it
+- When `color_mode` is set to `speed`.
 
----
+#### ⚙️ How to use it
+1. In the Card Editor, set **Color Mode** to **Speed**.
+2. Check the **Show all supported speeds** option if you want the editor to expose color pickers for all tiers, even those not currently negotiated on the switch.
+3. The default speed-color mapping ranges from 10 Mbps up to 100 Gbps:
+   - ⬜ **Gray** — 10 Mbps
+   - 🟧 **Orange** — 100 Mbps
+   - 🟩 **Green** — 1 Gbps
+   - 🪟 **Teal** — 2.5 Gbps
+   - 💎 **Cyan** — 5 Gbps
+   - 🟦 **Blue** — 10 Gbps
+   - 🟣 **Indigo/Violet/Purple/Pink** — 20G to 100G
+   - 🟥 **Red** — Disconnected
+4. Override specific speed colors using the editor's color swatches or the `speed_colors` YAML configuration.
 
-## 🧩 Layout Editor
-
-The Layout Editor allows precise visual alignment of switch ports with a real or custom switch faceplate image.
-
-You can:
-- Arrange ports by row
-- Use numeric or odd/even ordering
-- Manually position ports
-- Reset layouts at any time
-
-<img width="1115" height="459" alt="image" src="https://github.com/user-attachments/assets/6828c409-a901-4c8f-824a-bdeefc5049b7" />
-
-Custom layouts are stored per card instance.
-
-### What it does
-- Enables **visual drag-and-drop positioning** of ports
-- Supports precise alignment over custom background images
-- Eliminates trial-and-error placement using raw coordinates
-
-### How to use
-1. Enable **Layout Editor** in the card editor
-2. Use the on-card tools to:
-   - Move ports
-   - Adjust scale and offsets
-   - Define port grouping and order
-3. When finished, click the **close (✕) button** on the card to exit Layout Editor instantly
-4. Save the card configuration to persist changes
-
-> ℹ️ Layout Editor controls only affect layout behavior and do not change port data or device state.
-> ℹ️ Layout Editor updates apply immediately.
-> - Changing port order (Odd/Even vs Numeric) reflows ports instantly.
-> - Resetting positions regenerates layout JSON immediately and keeps the JSON editor open.
-
-### Generated configuration
-The Layout Editor produces standard configuration values such as:
-
-```yaml
-ports_scale: 1
-port_positions:
-  Gi1/0/1: { x: 120, y: 80 }
-  Gi1/0/2: { x: 150, y: 80 }
-```
-
-#### ❌ What was removed (and should NOT appear anywhere)
-The following options are **no longer used** and should not be documented:
-
-- `ports_offset_x`
-- `ports_offset_y`
-
-Alignment and positioning are now handled entirely through:
-- `ports_scale`
-- `port_positions`
-- Layout Editor interactions
-
-This keeps the configuration simpler and avoids confusion or save-time validation issues.
-
-### Ports and Uplinks as Containers
-
-Both **Ports** and **Uplinks** boxes behave as true containers:
-
-- Moving a box moves all ports inside it
-- Resizing a box scales the ports **smoothly and continuously**
-- Ports always remain fully inside their box
-- Boxes fit tightly around ports with **no internal margin**
-- Ports and Uplinks behave **identically**
-
-This enables clean, intuitive grouping and alignment without snapping, jumping, or delayed repositioning.
-
-
-### Automatic Panel Scaling
-
-When **Panel width** is set to `0`:
-
-- The card automatically scales to the available dashboard width
-- Panel height is derived from actual content
-- Background images retain their correct aspect ratio
-- No unused vertical space is added below the switch
-- Exiting the Layout Editor does **not** change port size or position
-
-This mode is ideal for responsive dashboards and large displays.
-
-### Manual Panel Width
-
-When **Panel width** is set to a value greater than `0`:
-
-- The panel uses a fixed width in pixels
-- Layout and scaling remain fully deterministic
-- Useful when exact physical proportions are required
+<!-- IMAGE PLACEHOLDER: [Close-up of speed-based port colors showing green gigabit ports alongside blue 10-gigabit SFP ports] -->
 
 ---
 
-## 🧪 Diagnostics Panel
+## 🛠️ Layout Editor (Visual Calibration)
 
-The Diagnostics Panel displays **switch-level health metrics**
-directly on the card.
+#### 🔍 What it is
+An interactive, on-card drag-and-drop tool that allows you to visually position, arrange, and scale the ports and uplinks directly over a custom background image.
 
-It is designed to be:
-- Conservative by default
-- High signal
-- Free of clutter
+#### 💡 When to use it
+- When configuring a custom background image of your switch faceplate.
+- When ports are organized in non-standard physical configurations (e.g., stacked port pairs, staggered alignments, separate SFP blocks).
 
-<!-- IMAGE: Diagnostics panel visible on card -->
-<img width="558" height="316" alt="image" src="https://github.com/user-attachments/assets/988149b9-af92-4fd4-8f64-2a478cb39605" />
+#### 👁️ When you should see it
+- Visible only when **Layout Editor** is enabled in the Card Editor.
+- When enabled, the visual bounding box overlays, scale slider handles, and on-card control bar are visible on the card face.
 
----
+#### ⚙️ How to use it
+1. Enable the **Layout Editor** toggle in the Card Editor options.
+2. An edit overlay will appear on the card:
+   - **Move Groups**: Click and drag the **Ports** or **Uplinks** box to move all ports inside them as a single unit.
+   - **Scale**: Drag the handles on the edges of the box to resize the ports. The ports scale smoothly and maintain tight boundaries.
+   - **Drag Individual Ports**: If you need to map ports manually to specific image coordinates, drag the individual ports directly.
+   - **Sync Indicators**: Status LED dots and text labels automatically move with the port blocks, maintaining absolute alignment.
+3. Use the on-card control bar to quickly change port ordering (Odd/Even vs. Numeric) or to **Reset** coordinates.
+4. When finished, click the **close (✕) button** directly on the card to lock the layout and exit editor mode.
+5. Save the dashboard card configuration to persist your changes. The exact viewBox coordinates (`viewbox: { w, h }`) and scale parameters are saved into the Lovelace config, ensuring alignment is identical across all devices and screen sizes.
 
-### Default Diagnostics
-
-By default, the card displays:
-
-**Environment**
-- Temperature
-- Temperature status
-
-**PoE**
-- Used budget
-- Remaining budget
-
-Only diagnostics that **exist on the switch** are shown.
+<!-- IMAGE PLACEHOLDER: [Visual display of the Layout Editor active on a card, showing yellow container boxes, drag handles, and ports being aligned over a background image of a Dell network switch] -->
 
 ---
 
-## 🎯 Selecting Diagnostics (Attributes Mode)
+## 🏷️ Port Labels & Customizations
 
-When using Attributes Mode:
+#### 🔍 What it is
+Visual labels layered over or around ports to display port names or numbers in Panel View.
 
-1. Enable **Show Diagnostics**
-2. Add a diagnostic entry
-3. Select the entity (Environment or PoE)
-4. Choose the attribute to display
+#### 💡 When to use it
+- To identify which port is which without having to click on it.
+- To outline numbers for high-contrast visibility against detailed backgrounds.
 
-This allows precise control over what appears on the card.
+#### 👁️ When you should see it
+- When **Show Labels** is enabled in the card configuration.
+- Positions and alignments change depending on the selected configuration.
 
-<img width="451" height="341" alt="image" src="https://github.com/user-attachments/assets/aa07b9d8-393d-4c5e-b108-a4cd1a4a1498" />
-
----
-
-## 📈 Bandwidth Monitoring & History Graphs
-
-When **Bandwidth Sensors** are enabled in Sensors mode in the **SNMP Switch Manager integration**, the Switch Manager card automatically enhances the port popup with real-time throughput data and historical graphs.
-
-<img width="931" height="521" alt="image" src="https://github.com/user-attachments/assets/fc4d182d-9424-46e5-96f2-d08873c45c6d" />
-
-### What’s included
-- **RX and TX throughput values** displayed directly in the port popup
-- 📊 **History graph button** per interface
-- RX and TX plotted together in a single statistics graph
-- Uses Home Assistant’s native **Statistics Graph** card
-
-### Popup behavior
-- The bandwidth graph opens in a **modal popup**
-- Includes a **manual refresh button**
-- The bandwidth graph popup includes an optional **auto-refresh interval selector**
-- Refresh behavior applies immediately without closing the popup
-- Prevents constant redraws and unnecessary re-renders
-- Popup remains visible until explicitly closed by the user
-
-### Conditional display
-The bandwidth section is shown **only when all conditions are met**:
-- Bandwidth Sensors are enabled for the device
-- The interface has valid RX and TX sensor entities
-- Sensor values are numeric and available
-
-Interfaces without bandwidth sensors remain unchanged and do not show empty fields or inactive controls.
-
-> ℹ️ No additional card configuration is required.  
-> The card automatically detects and uses the bandwidth sensors created by the integration.
+#### ⚙️ How to use it
+1. Enable **Show Labels** in the Card Editor.
+2. **Label Position**: Set to `above`, `below`, `inside`, or `split` (renders top row labels above and bottom row labels below the ports).
+3. **Numeric Labels**: Enable **Labels: numbers only** to keep the interface tidy.
+4. **Numbers Source**: Select **Numbers from** in the editor:
+   - **Index**: Uses the SNMP interface index value.
+   - **Port name**: Extracts the right-most numeric portion of the interface name (e.g., `Gi1/0/24` → `24`, `FastEthernet2` → `2`).
+5. **Label Outline**: Toggle **Outline port labels** to add a solid outline for high legibility on dark/bright background images.
 
 ---
 
-## ❓ Contextual Help
+## 📋 Port Information Popup
 
-Most editor options include a **help icon** providing detailed explanations and usage guidance.
-These hints adapt based on the current view and enabled features, helping keep the interface clean while still offering advanced control when needed.
+#### 🔍 What it is
+A modal dialog that opens when clicking a switch port, consolidating all SNMP metrics and live controls for that specific interface.
 
----
+#### 💡 When to use it
+- To check detailed interface information, negotiating speed, PoE consumption, and associated VLANs.
+- To toggle port power (Administrative Status) or modify PoE priority settings.
 
-## ⚙️ Card Options
+#### 👁️ When you should see it
+- Visible when clicking any port on the card.
+- Works identically in both **Attributes Mode** and **Sensors Mode**.
+- Toggle buttons and controls are shown only if the user has not enabled read-only safety mode.
 
-The card exposes a large number of options:
+#### ⚙️ How to use it
+1. Click any port on the card.
+2. The popup displays:
+   - **Interface Status**: Admin and Operational states.
+   - **Bandwidth**: Real-time throughput (RX/TX throughput, cumulative totals).
+   - **PoE Status**: Shows current PoE power usage and offers a **PoE Priority** dropdown (Low, Medium, High, Critical) and PoE toggle buttons (Auto/On vs Off).
+   - **VLAN / Trunk details** and **Interface Index**.
+3. Toggle Admin status using the **Turn on / Turn off** buttons. Changes update live in the dialog immediately.
+4. Click the **Graph** button to view traffic history.
 
-  ### Core
-  - `title` — Card title text.
-  - `view` — `panel` (switch face) or `list` (rows/tiles).
-  - `device` — **Preferred** device selector (Device Registry entry id/slug used by the card).
-  - `device_name` — **Legacy** device selector (kept for compatibility; prefer `device`).
-  - `color_mode` — `state` (default) or `speed`.
-
-  ### Safety & Read-only Mode
-  - `hide_buttons` — Hides all **Turn on / Turn off** controls from the card UI.
-  
-  This option is useful for wall dashboards or shared views where accidental port toggling should be avoided.
-  
-  ### Panel layout (panel view)
-  - `ports_per_row` — Number of ports per row.
-  - `panel_width` — Panel width in pixels.
-  - `port_size` — Port icon size.
-  - `horizontal_gap` — Spacing between ports horizontally.
-  - `vertical_gap` — Spacing between ports vertically.
-  - `ports_scale` — Uniform scaling factor for ports.
-  - `port_scale` — **Alias** for `ports_scale` (compatibility).
-  - `background_image` — Background image URL (panel view).
-  - `port_positions` — Per-port `{x,y}` overrides (often generated by Layout Editor).
-  - `calibration_mode` — Enables the Layout Editor (panel view).
-  - `label_numbers_only` — Display only the numeric portion of interface labels.
-  - `label_numbers_source` - When enabled, the `**Numbers from** option allows choosing how numbers are derived:
-    - **Index** — Uses the interface index value
-    - **Port name** — Extracts the right-most numeric portion of the interface name
-
-  ### Display Scaling
-  The card automatically scales to fill available space, making it readable on high-resolution (4K) displays without manual zooming or font adjustments.
-  
-  Scaling is applied to the entire card, including ports, labels, and popups.
-  
-  ### Labels (panel view)
-  - `show_labels` — Show or hide port labels.
-  - `label_size` — Label font size.
-  - `label_numbers_only` — Display only the numeric portion of interface names (e.g., `Gi1/0/1` → `1`).
-  - `label_outline` — Adds a black outline to numeric labels for improved contrast (applies only when `label_numbers_only` is enabled).
-  - `label_color` — Override label text color.
-  - `label_bg_color` — Override label background color.
-  - `label_position` — Position labels relative to ports:
-    - `below`
-    - `above`
-    - `inside`
-    - `split` (top row above ports, bottom row below ports)
-  
-  > ℹ️ Labels are rendered as overlays and do **not** affect panel height or background image positioning.
-  
-  ### Sections & visibility
-  - `info_position` — `above` or `below` (Diagnostics/Virtual Interfaces relative to ports).
-  - `hide_diagnostics` — Hide diagnostics panel.
-  - `hide_virtual_interfaces` — Hide virtual interfaces panel.
-  - `hide_ports` — Hide specific ports (list or YAML array of port names).
-  
-  ### Diagnostics
-  - `diagnostics_order` — Order of discovered diagnostics (e.g., hostname, manufacturer…).
-  - `diagnostics_enabled` — Enable/disable individual diagnostics by key.
-
-  #### 📊 Diagnostics: Attributes vs Sensors
-  
-  The SNMP Switch Manager card supports displaying diagnostics sourced from either:
-  
-  - Individual **sensor entities** (Sensors mode)
-  - **Attributes** on aggregate sensors (Attributes mode)
-  
-  The card automatically adapts to either mode.
-  
-  #### Automatic Defaults
-  When supported data exists, the card automatically adds a small set of **high-signal diagnostics**:
-  
-  **Environment**
-  - System Temperature
-  - System Temperature Status
-  
-  **Power over Ethernet (PoE)**
-  - PoE Power Used (W)
-  - PoE Power Available (W)
-  
-  These defaults:
-  - Appear automatically
-  - Can be reordered
-  - Can be disabled
-  - Can be removed permanently
-  
-  Once removed, they are **never re-added automatically**.
-  
-  ---
-  
-  #### 🔎 Selecting a Specific Attribute (Advanced)
-  
-  When operating in **Attributes mode**, Environment and PoE metrics are exposed as
-  attributes on a single parent sensor.
-  
-  To display a specific attribute in the Diagnostics panel, use the following syntax:
-  
-  ```text
-  sensor.entity_id#attribute_name
-  ```
-
-  #### Examples
-  **Environment attributes via Add diagnostic sensor in the card editor UI**
-  ```text
-  sensor.switch_study_environment#System Temperature (°C)
-  sensor.switch_study_environment#System Temperature Status
-  ```
-
-  **Power over Ethernet attributes via Add diagnostic sensor in the card editor UI**
-  ```text
-  sensor.switch_study_power_over_ethernet#PoE Power Used (W)
-  sensor.switch_study_power_over_ethernet#PoE Power Available (W)
-  ```
-  
-  ### Physical vs virtual classification
-  - `physical_prefixes` — Comma-separated prefixes treated as Physical.
-  - `physical_regex` — Optional regex override (takes precedence).
-  - `virtual_overrides` — Explicit list of interfaces to treat as virtual.
-  
-  ### Uplinks (layout behavior only)
-  - `show_uplinks_separately` — Enables uplink handling **in Layout Editor only**.
-  - `uplink_ports` — List of uplink ports (used by Layout Editor / Smart Assist).
-  
-  ### Speed-mode click behavior
-  - `speed_click_opens_graph` — When `color_mode: speed` and bandwidth sensors exist, clicking a port opens the bandwidth graph first.
-  
-  ### Color overrides
-  - `state_colors` — Override colors used in state mode (e.g., `up_up`, `up_down`, `down_down`, etc.).
-  - `speed_colors` — Override colors used in speed mode (keys like `10 Mbps`, `100 Mbps`, `Unknown`, etc.).
-
-   Clicking a port opens a unified information dialog (used in both panel and list views) showing:
-
-  - Interface name
-  - Admin and Oper status
-  - RX and TX throughput and cumulative
-  - PoE power
-  - Speed
-  - VLAN ID / Trunk information
-  - Interface index
-  - Turn on/off button
-  - Graph button
-  
-  The port power toggle updates live in the dialog as soon as the port state changes.
-
-
-  Most users can rely on defaults.
-
-  Advanced users can customize nearly every aspect.
-
-  ### Example 1:
-  
-  <img width="1149" height="363" alt="image" src="https://github.com/user-attachments/assets/0c292f37-d4c9-45e9-8bfb-dffd88c07b4a" />
-
-   ```yaml
-  type: custom:snmp-switch-manager-card
-  title: ""
-  view: panel
-  color_mode: state
-  ports_per_row: 24
-  panel_width: 940
-  port_size: 24
-  show_labels: false
-  label_size: 6
-  info_position: below
-  hide_diagnostics: false
-  hide_virtual_interfaces: false
-  calibration_mode: true
-  device: switch_study
-  background_image: /local/images/N1108P-ON_front_black.png
-  port_positions:
-    Gi1/0/1:
-      x: 382.0581970214844
-      "y": 26.30624008178711
-    Gi1/0/2:
-      x: 382.0581970214844
-      "y": 57.912837982177734
-    Gi1/0/3:
-      x: 420.31825764973956
-      "y": 26.30624008178711
-    Gi1/0/4:
-      x: 420.31825764973956
-      "y": 57.912837982177734
-    Gi1/0/5:
-      x: 458.5783182779948
-      "y": 26.30624008178711
-    Gi1/0/6:
-      x: 458.5783182779948
-      "y": 57.912837982177734
-    Gi1/0/7:
-      x: 496.83837890625
-      "y": 26.30624008178711
-    Gi1/0/8:
-      x: 496.83837890625
-      "y": 57.912837982177734
-    Gi1/0/10:
-      x: 549.8827819824219
-      "y": 57.912837982177734
-    Gi1/0/9:
-      x: 549.8827819824219
-      "y": 26.30624008178711
-    Gi1/0/11:
-      x: 600.803466796875
-      "y": 23.318784713745117
-    Gi1/0/12:
-      x: 600.803466796875
-      "y": 61.70128059387207
-  state_colors:
-    up_up: "#118d3c"
-    up_down: "#9c3030"
-    down_down: "#9d6606"
-  port_scale: 1.2
-  label_bg_color: null
-  label_numbers_only: false
-  virtual_overrides: []
-  show_uplinks_separately: true
-  uplink_ports:
-    - Gi1/0/9
-    - Gi1/0/10
-    - Gi1/0/11
-    - Gi1/0/12
-  speed_click_opens_graph: true
-  label_position: inside
-  label_outline: false
-  label_color: null
-  horizontal_port_gap: 10
-  vertical_port_gap: 10
-  hide_control_buttons: false
-  diagnostics_order:
-    - hostname
-    - manufacturer
-    - model
-    - firmware
-    - uptime
-  diagnostics_enabled:
-    sensor.switch_study_power_over_ethernet: false
-    sensor.switch_study_environment#System Temperature (°C): false
-    sensor.switch_study_environment#System Temperature Status: false
-    sensor.switch_study_power_over_ethernet#PoE Power Used (W): false
-    sensor.switch_study_power_over_ethernet#PoE Power Available (W): false
-   ```
-  ### Example 2: Using vertical stack card showing the switch ports duplicated with the first row showing port state colors and the second row showing port speed colors.** Thanks to [@larieu](https://github.com/larieu) for contributing this.
-
-   <img width="524" height="771" alt="image" src="https://github.com/user-attachments/assets/fb7eee8f-68ba-42f4-b6a9-ff77449ae9fe" />
-
-  **24 port switch:**
-  ```yaml
-    type: vertical-stack
-    cards:
-      - type: custom:snmp-switch-manager-card
-        title: ""
-        view: panel
-        color_mode: state
-        ports_per_row: 24
-        panel_width: 1480
-        port_size: 36
-        gap: 10
-        show_labels: false
-        label_size: 8
-        info_position: below
-        hide_diagnostics: true
-        hide_virtual_interfaces: true
-        calibration_mode: false
-        device: gs1900_24ep
-        ports_scale: 1.5
-      - type: custom:snmp-switch-manager-card
-        title: ""
-        view: panel
-        color_mode: speed
-        ports_per_row: 24
-        panel_width: 1480
-        port_size: 36
-        horizontal_gap: 10
-        show_labels: true
-        label_size: 24
-        info_position: below
-        hide_diagnostics: false
-        hide_virtual_interfaces: true
-        calibration_mode: false
-        device: gs1900_24ep
-        ports_scale: 1.5
-    title: SNMP Switch 24
-    grid_options:
-      columns: 24
-      rows: auto
-  ```
-
-  **8 port switch:**
-  ```yaml
-    type: vertical-stack
-    cards:
-      - type: custom:snmp-switch-manager-card
-        title: ""
-        view: panel 
-        color_mode: state
-        ports_per_row: 8
-        panel_width: 740
-        port_size: 36
-        horizontal_gap: 10
-        show_labels: false
-        label_size: 8
-        info_position: below
-        hide_diagnostics: true
-        hide_virtual_interfaces: true
-        calibration_mode: false
-        device: gs1900_8hp_01
-        ports_scale: 1.5
-      - type: custom:snmp-switch-manager-card
-        title: ""
-        view: panel
-        color_mode: speed
-        ports_per_row: 8
-        panel_width: 740
-        port_size: 36
-        horizontal_gap: 10
-        show_labels: true
-        label_size: 24
-        info_position: below
-        hide_diagnostics: false
-        hide_virtual_interfaces: true
-        calibration_mode: false
-        device: gs1900_8hp_01
-        ports_scale: 1.5
-  title: SNMP Switch 08 - 01
-  ```
-  
----
-
-## ⭐ Recommended Setup
-
-For the best experience:
-
-- Use **Attributes Mode**
-- Enable Environment and PoE diagnostics
-- Enable the Diagnostics Panel
-- Use speed-based coloring for quick visibility
-
-This provides maximum insight with minimal clutter.
+<!-- IMAGE PLACEHOLDER: [Detailed view of the Port Information Popup showing admin status, negotiated speed, active PoE wattage, VLAN assignments, and a toggle button to disable the port] -->
 
 ---
 
-## 🧠 Key Takeaways
+## 🔒 Safety & Read-Only Mode
 
-- The card is optimized for **visual monitoring**
-- Attributes Mode unlocks advanced diagnostics selection
-- Defaults are intentionally conservative
-- Layout customization is optional, not required
+#### 🔍 What it is
+A security configuration that hides administrative control buttons (port toggles, PoE toggles) from the card UI.
+
+#### 💡 When to use it
+- On wall-mounted control tablets, shared screens, or dashboards accessible to guests or kids.
+- When you want to prevent accidental port shutdowns or power interruptions to critical hardware.
+
+#### 👁️ When you should see it
+- When **Hide control buttons** (`hide_buttons: true`) is enabled.
+- All "Turn on / Turn off" and "PoE priority" selectors will be completely hidden from the port detail modals.
+
+#### ⚙️ How to use it
+1. Open the Card Editor.
+2. Enable the **Hide control buttons (Read-only)** toggle.
+3. Save the card.
 
 ---
 
-## 🚀 Next Step
+## 📊 Diagnostics Panel
 
-For advanced scenarios and edge cases, continue to:
+#### 🔍 What it is
+A collapsible status panel displayed above or below the ports, showing aggregate, switch-level health and environmental metrics.
 
-🛠️ **[Troubleshooting](Troubleshooting)**
+#### 💡 When to use it
+- To monitor overall device temperature, manufacturer data, uptime, and total Power over Ethernet (PoE) consumption.
+
+#### 👁️ When you should see it
+- Enabled by default when high-signal sensors or attributes exist on the switch.
+- Hidden if **Hide diagnostics** is enabled.
+
+#### ⚙️ How to use it
+1. Toggle the panel by clicking the diagnostics header.
+2. **Automatic Defaults**: The card automatically discovers and displays temperature, temp status, total PoE power used, and available PoE budget if supported.
+3. **Reordering & Customization**: You can add, remove, and reorder diagnostic items directly in the Card Editor list.
+4. **Attribute Syntax (Advanced)**: When using Attributes Mode, you can pull specific attributes from parent sensors using the `#` syntax:
+   `sensor.switch_device_environment#System Temperature (°C)`
+
+<!-- IMAGE PLACEHOLDER: [Diagnostics panel visible below the switch layout, showing Switch Hostname, Uptime, Temperature, and PoE usage progress bars] -->
+
+---
+
+## 📈 Bandwidth History Graphs
+
+#### 🔍 What it is
+An interactive popup chart plotting real-time and historical RX and TX bandwidth throughput in a single consolidated graph.
+
+#### 💡 When to use it
+- To diagnose bandwidth spikes, monitor network load, or verify download/upload trends.
+
+#### 👁️ When you should see it
+- Shown when clicking the **Graph** button inside the Port Info popup.
+- Can be configured to open **directly on port click** using the `speed_click_opens_graph` option (requires Speed color mode).
+- The graph is styled using theme-resilient colors that automatically adapt to Home Assistant's Light and Dark modes.
+
+#### ⚙️ How to use it
+1. Open a port popup and click **Graph** (or click the port directly if speed-graph shortcuts are active).
+2. The Statistics Graph modal displays RX and TX history.
+3. **Refresh Rate**: Use the drop-down selector to set an auto-refresh interval (e.g. 5s, 10s, 30s) or click the **Manual Refresh** button to query new throughput data.
+
+<!-- IMAGE PLACEHOLDER: [Modal popup showing the RX and TX throughput history plotted together on a clean, modern graph with a refresh selector at the top] -->
+
+---
+
+## ⚙️ YAML Options Reference
+
+| Parameter | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `type` | String | **Required** | Must be `custom:snmp-switch-manager-card` |
+| `device` | String | **Preferred** | The Home Assistant device ID for the network switch |
+| `view` | String | `panel` | View layout: `panel` or `list` |
+| `color_mode` | String | `state` | Port status coloring: `state` or `speed` |
+| `hide_buttons` | Boolean | `false` | Disable toggling port administrative status and PoE (Read-only mode) |
+| `ports_per_row` | Number | `24` | Number of ports shown in a single row (Panel view) |
+| `panel_width` | Number | `0` | Width of the card in pixels. If set to `0`, the card scales dynamically to fit the dashboard |
+| `ports_scale` | Number | `1.0` | Uniform scale multiplier for port icons |
+| `background_image` | String | `""` | Optional background faceplate image URL |
+| `viewbox` | Object | `null` | Persistent viewBox bounds `{w, h}` saved during calibration |
+| `show_labels` | Boolean | `true` | Show port name/number labels |
+| `label_position` | String | `below` | Position of labels relative to ports: `above`, `below`, `inside`, `split` |
+| `label_numbers_only` | Boolean | `false` | Display only numbers in port labels |
+| `label_numbers_source` | String | `index` | Source for numeric labels: `index` or `name` |
+| `label_outline` | Boolean | `false` | Outline text labels in black for legibility |
+| `hide_diagnostics` | Boolean | `false` | Completely hide the Diagnostics panel |
+| `hide_virtual_interfaces`| Boolean | `false` | Completely hide the Virtual Interfaces list |
+| `speed_click_opens_graph` | Boolean | `false` | Clicking a port immediately launches the bandwidth graph popup (Speed mode only) |
+
+---
+
+## ❓ Troubleshooting & FAQs
+
+Refer to the primary [Troubleshooting wiki page](Troubleshooting) for detailed connectivity, device selector issues, and SNMP collection errors.
