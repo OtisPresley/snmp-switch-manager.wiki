@@ -14,19 +14,10 @@ The card displays your switch as a visual port layout (matching the physical swi
 
 ## 📦 Installation & Setup
 
-### HACS (Recommended)
-[![Open your Home Assistant instance and show the repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=OtisPresley&repository=snmp-switch-manager-card)
+### 🚫 No Installation or Manual Resource Configuration Required
+The card is now bundled directly inside the primary [SNMP Switch Manager](https://github.com/OtisPresley/snmp-switch-manager) integration and is automatically registered as a dashboard resource during integration setup. 
 
-🚫 **No manual resource configuration is required.**
-This card includes its editor automatically, so you do **not** need to add any additional JavaScript resources under **Settings → Dashboards → Resources**.
-
-After installation, restart Home Assistant. The card will then be available as: **Custom: SNMP Switch Manager Card**.
-
-### Manual Installation
-1. Download `snmp-switch-manager-card.js` and save it to `/config/www/community/snmp-switch-manager-card/`.
-2. Add a resource under **Settings → Dashboards → Resources**:
-   - **URL**: `/local/community/snmp-switch-manager-card/snmp-switch-manager-card.js`
-   - **Type**: `module`
+Simply install the integration, restart Home Assistant, and reload your browser cache. The card will then be available in your card picker as: **Custom: SNMP Switch Manager Card**.
 
 ---
 
