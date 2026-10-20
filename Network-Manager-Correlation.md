@@ -63,9 +63,8 @@ When an active wireless association is detected, the engine:
 2. Converts the connection type to `wifi`.
 3. Sets the UI badge to display **WiFi** instead of a physical switch port number.
 
-<!-- Image Placeholder: Wireless client linked to an Access Point in network topology tree -->
 <div align="center">
-  <p><em>[ Image Placeholder: Wireless client linked to an Access Point in network topology tree ]</em></p>
+  <p><em><img width="800" alt="image" src="https://github.com/user-attachments/assets/c22dc97a-e9f4-4768-a185-b101e661a401" /></em></p>
 </div>
 
 ---
@@ -88,9 +87,8 @@ If a roaming device's MAC is seen under a conflicting device name, old stale lin
 
 If an endpoint cannot be correlated automatically, or if you wish to override automatic correlation, you can link it manually:
 
-<!-- Image Placeholder: Manual device linking dropdown selector in card popup dialog -->
 <div align="center">
-  <p><em>[ Image Placeholder: Manual device linking dropdown selector in card popup dialog ]</em></p>
+  <p><em><img width="600" alt="image" src="https://github.com/user-attachments/assets/d2db7c27-3b69-48c6-a418-f1211d854ec7" /></em></p>
 </div>
 
 1. Click on the node in the Lovelace card.
