@@ -76,11 +76,6 @@ logger:
 
 After modifying `configuration.yaml`, restart Home Assistant. The logs will display detailed FDB walks, MAC parsing, reverse DNS queries, and wireless client correlation events.
 
-<!-- Image Placeholder: Home Assistant debug log configuration and topology discovery log entries -->
-<div align="center">
-  <p><em>[ Image Placeholder: Home Assistant debug log configuration and topology discovery log entries ]</em></p>
-</div>
-
 ---
 
 ## 🐞 Reporting an Issue
