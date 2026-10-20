@@ -76,7 +76,7 @@ Hovering over any connecting line displays a live tooltip showing connection det
 
 <!-- Image Placeholder: Hover tooltip on network link showing 1Gbps bridge port Gi1/0/12 -->
 <div align="center">
-  <p><em>[ Image Placeholder: Hover tooltip on network link showing 1Gbps bridge port Gi1/0/12 ]</em></p>
+  <p><em><img width="800" alt="image" src="https://github.com/user-attachments/assets/2ad5a868-8451-4de4-bd56-2559a23ad934" /></em></p>
 </div>
 
 * **Wired Links**: Shows upstream switch name, physical port label (e.g. `Gi1/0/12`), and negotiated link speed:
