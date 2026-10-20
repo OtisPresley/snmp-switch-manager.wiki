@@ -11,7 +11,7 @@ SNMP Network Manager offers comprehensive configuration options accessible at an
 
 <!-- Image Placeholder: SNMP Network Manager Options Flow dialog with exclusion fields and retention settings -->
 <div align="center">
-  <p><em>[ Image Placeholder: SNMP Network Manager Options Flow dialog with exclusion fields and retention settings ]</em></p>
+  <p><em><img width="569" height="744" alt="image" src="https://github.com/user-attachments/assets/cd6991a8-d240-4f2c-9c33-31cfec247a2e" /></em></p>
 </div>
 
 ---
