@@ -4,9 +4,8 @@ The **SNMP Network Manager Card** (`custom:snmp-network-manager-card`) is a resp
 
 ---
 
-<!-- Image Placeholder: Full Lovelace map card with search bar, zoom controls, and active devices -->
 <div align="center">
-  <p><em>[ Image Placeholder: Full Lovelace map card displaying core switches, access points, wired ports, and wireless clients ]</em></p>
+  <p><em><img width="800" alt="image" src="https://github.com/user-attachments/assets/2b679e56-8515-48cb-baf8-e6d8cddf678f" /></em></p>
 </div>
 
 ---
@@ -96,7 +95,7 @@ Clicking on any node opens the interactive node popup:
 
 <!-- Image Placeholder: Node popup dialog displaying device metrics, IP, and control entities -->
 <div align="center">
-  <p><em>[ Image Placeholder: Node popup dialog displaying device metrics, IP, and control entities ]</em></p>
+  <p><em><img width="600" alt="image" src="https://github.com/user-attachments/assets/3a31a833-17fe-48b8-88e1-16eda610d11f" /></em></p>
 </div>
 
 * **Device Information**: Displays MAC address, IP address, hardware model, manufacturer, and linked Home Assistant integrations.
