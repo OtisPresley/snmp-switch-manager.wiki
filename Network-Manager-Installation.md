@@ -70,9 +70,8 @@ Before installing SNMP Network Manager, ensure you have the following:
 4. The integration will automatically discover configured switches from **SNMP Switch Manager** and initialize the topology engine.
 5. Click **Submit** to finalize the setup.
 
-<!-- Image Placeholder: Home Assistant Devices & Services page showing SNMP Network Manager tile and linked entities -->
 <div align="center">
-  <p><em>[ Image Placeholder: Home Assistant Devices & Services page showing SNMP Network Manager tile and linked entities ]</em></p>
+  <p><em><img width="354" height="134" alt="image" src="https://github.com/user-attachments/assets/c53a01ce-400d-45e1-86f9-2416575564eb" /></em></p>
 </div>
 
 ---
