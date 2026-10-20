@@ -4,10 +4,10 @@ Welcome to the comprehensive user guide for **SNMP Network Manager**—a compani
 
 ---
 
-<!-- Image Placeholder: Full interactive network topology map displaying core switches, access points, wired ports, and wireless clients -->
 <div align="center">
-  <p><em>[ Image Placeholder: Full interactive network topology map displaying core switches, access points, wired ports, and wireless clients ]</em></p>
+  <p><em><img width="800" alt="image" src="https://github.com/user-attachments/assets/15704fbb-0216-4084-9833-be00d5b6f532" /</em></p>
 </div>
+
 
 ---
 
