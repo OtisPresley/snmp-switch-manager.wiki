@@ -206,6 +206,7 @@ A modal dialog that opens when clicking a switch port, consolidating all SNMP me
 2. The popup displays:
    - **Interface Status**: Admin and Operational states.
    - **Bandwidth**: Real-time throughput (RX/TX throughput, cumulative totals).
+   - **Interface Errors & Discards**: `RX Errors`, `TX Errors`, and optional `RX Discards` / `TX Discards` (when enabled, in both Attributes and Sensors modes).
    - **PoE Status**: Shows current PoE power usage and offers a **PoE Priority** dropdown (Low, Medium, High, Critical) and PoE toggle buttons (Auto/On vs Off).
    - **VLAN / Trunk details** and **Interface Index**.
 3. Toggle Admin status using the **Turn on / Turn off** buttons. Changes update live in the dialog immediately.

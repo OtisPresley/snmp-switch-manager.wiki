@@ -111,6 +111,17 @@ Checkboxes to toggle standard pre-configured transformations:
 Expose custom icons for interfaces based on character matching.
 * *Example*: If a port description contains the word `Uplink`, map it to `mdi:router-wireless`. If it contains `Camera`, map it to `mdi:webcam`.
 
+### Interface Errors
+Collect per-interface error (`ifInErrors` / `ifOutErrors`) and optional discard (`ifInDiscards` / `ifOutDiscards`) counters using standard `IF-MIB` OIDs (or custom per-vendor overrides).
+* **Enable / Disable**:
+  * **Enable interface error counters**: Toggle collection on or off.
+  * **Interface error data as**: Choose `Sensors (history)` to create diagnostic `TOTAL_INCREASING` sensor entities (`RX Errors`, `TX Errors`, and optionally `RX Discards` / `TX Discards`), or `Attributes (no history)` to expose them as attributes on each port's switch entity.
+  * **Also collect interface discards**: Optionally poll `ifInDiscards` and `ifOutDiscards` alongside error counters.
+* **Poll interval**: Set the polling interval in seconds (`5s`–`3600s`, default `30s`).
+* **Include Rules / Exclude Rules**: Filter which interfaces collect error counters (`Starts With`, `Contains`, or `Ends With`; exclude always wins).
+* **Icons**: Optional MDI icon overrides for `RX Errors`, `TX Errors`, `RX Discards`, and `TX Discards`.
+* **OID Override & Share**: Override the error/discard OIDs if a platform uses non-standard OIDs, with optional **Share with the community** GitHub PR submission to `database/interface_errors.json`.
+
 ### Submit Community Filter/Token
 If you identify a generic virtual interface prefix or a vendor filter rule that is universally helpful for your switch brand, submit it back to our central database here.
 * > [!IMPORTANT]  
