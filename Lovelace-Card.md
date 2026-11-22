@@ -210,7 +210,7 @@ A modal dialog that opens when clicking a switch port, consolidating all SNMP me
    - **PoE Status**: Shows current PoE power usage and offers a **PoE Priority** dropdown (Low, Medium, High, Critical) and PoE toggle buttons (Auto/On vs Off).
    - **VLAN / Trunk details** and **Interface Index**.
 3. Toggle Admin status using the **Turn on / Turn off** buttons. Changes update live in the dialog immediately.
-4. Click the **Graph** button to view traffic history.
+4. Click the **Graph** button to view 24-hour history and switch between **Bandwidth**, **Errors**, and **Discards** (when those sensors are enabled).
 
 <!-- IMAGE PLACEHOLDER: [Detailed view of the Port Information Popup showing admin status, negotiated speed, active PoE wattage, VLAN assignments, and a toggle button to disable the port] -->
 

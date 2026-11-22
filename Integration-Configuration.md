@@ -115,7 +115,7 @@ Expose custom icons for interfaces based on character matching.
 Collect per-interface error (`ifInErrors` / `ifOutErrors`) and optional discard (`ifInDiscards` / `ifOutDiscards`) counters using standard `IF-MIB` OIDs (or custom per-vendor overrides).
 * **Enable / Disable**:
   * **Enable interface error counters**: Toggle collection on or off.
-  * **Interface error data as**: Choose `Sensors (history)` to create diagnostic `TOTAL_INCREASING` sensor entities (`RX Errors`, `TX Errors`, and optionally `RX Discards` / `TX Discards`), or `Attributes (no history)` to expose them as attributes on each port's switch entity.
+  * **Interface error data as**: Choose `Sensors (history)` to create diagnostic `TOTAL_INCREASING` total sensors (`RX Errors`, `TX Errors`, and optionally `RX Discards` / `TX Discards`) and `MEASUREMENT` rate sensors (`RX Errors Rate`, `TX Errors Rate`, etc. in `errors/s` / `packets/s` computed from the diff since the previous poll), or `Attributes (no history)` to expose both totals and `/s` rates as attributes on each port's switch entity.
   * **Also collect interface discards**: Optionally poll `ifInDiscards` and `ifOutDiscards` alongside error counters.
 * **Poll interval**: Set the polling interval in seconds (`5s`–`3600s`, default `30s`).
 * **Include Rules / Exclude Rules**: Filter which interfaces collect error counters (`Starts With`, `Contains`, or `Ends With`; exclude always wins).
