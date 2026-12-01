@@ -6,6 +6,10 @@ This wiki is your complete reference manual for:
 - 🔧 The **SNMP Switch Manager Home Assistant Integration**
 - 🎛️ The custom **SNMP Switch Manager Lovelace Card**
 
+> [!TIP]
+> **Looking for a Full-Network Topology Map?**  
+> Check out the companion integration **[SNMP Network Manager](https://github.com/OtisPresley/snmp-network-manager)**! It adds an interactive **multi-switch LLDP/CDP/FDB/ARP topology map** and cross-switch client correlation to Home Assistant (see the *SNMP Network Manager* pages in the sidebar).
+
 ---
 
 <img alt="image" src="https://github.com/user-attachments/assets/31eb2dec-28b0-414b-843f-8e4a00c53d89" />
